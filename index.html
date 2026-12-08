@@ -268,8 +268,287 @@
 				border-radius: 50%;
 				box-shadow: 4px 4px 0px #000;
 			}
+
+
+			/* Project category headings */
+			.project-category-heading {
+				font-family: 'Inclusive Sans', sans-serif;
+				font-size: 1.2em;
+				margin: 2.5em 0 1.25em;
+				color: #fff;
+			}
+			#projects > .inner > .project-dropdown:first-of-type {
+				margin-top: 1.25em;
+			}
+
+			/* Expandable project category section (shared by every category).
+			   Keep the disclosure itself visually lightweight: the project cards
+			   provide their own borders, so the category should not add another box. */
+			.project-dropdown {
+				width: 100%;
+				margin: 2.5em 0 0;
+				padding: 0;
+				border: 0;
+				border-radius: 0;
+				background: transparent;
+				box-shadow: none;
+			}
+			.project-dropdown-summary {
+				list-style: none;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 20px;
+				cursor: pointer;
+				padding: 4px 0 1em;
+				border-bottom: 1px solid rgba(255,255,255,0.2);
+			}
+			.project-dropdown-summary::-webkit-details-marker {
+				display: none;
+			}
+			.project-dropdown-summary::marker {
+				content: "";
+			}
+			.project-dropdown-copy {
+				display: flex;
+				flex-direction: column;
+				gap: 6px;
+			}
+			.project-dropdown-copy strong {
+				font-family: 'Inclusive Sans', sans-serif;
+				font-size: 1.15em;
+				color: #fff;
+			}
+			.project-dropdown-copy small {
+				font-size: 0.85em;
+				line-height: 1.5;
+				color: #e8e4f5;
+			}
+			.project-dropdown-chevron {
+				flex: 0 0 auto;
+				font-size: 1.6em;
+				color: var(--accent-pink);
+				transition: transform 0.2s ease;
+			}
+			.project-dropdown[open] .project-dropdown-chevron {
+				transform: rotate(180deg);
+			}
+			.project-dropdown[open] > .project-dropdown-summary {
+				margin-bottom: 1.5em;
+			}
+			.project-dropdown-summary:focus-visible {
+				outline: 3px solid var(--accent-pink);
+				outline-offset: 5px;
+				border-radius: 6px;
+			}
+			/* Use one shared, responsive grid for every project category. */
+			#projects .project-dropdown > .features {
+				display: grid !important;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 2rem;
+				width: 100% !important;
+				margin: 0 0 2rem !important;
+			}
+			#projects .project-dropdown > .features > article {
+				width: auto !important;
+				min-width: 0;
+				margin: 0 !important;
+			}
+
+			/* Match the analytics disclosure title to the other project category headings. */
+			.project-dropdown-copy .project-category-heading {
+				margin: 0;
+				font-size: 1.2em;
+				line-height: 1.3;
+			}
+
+			/* Avoid extra vertical spacing between the disclosure heading and its cards. */
+			.project-dropdown[open] > .project-dropdown-summary {
+				margin-bottom: 1.25em;
+			}
+			#projects .project-dropdown > .features {
+				margin-top: 0 !important;
+			}
+
+			@media screen and (max-width: 850px) {
+				#projects .project-dropdown > .features {
+					grid-template-columns: minmax(0, 1fr);
+					gap: 1.5rem;
+				}
+				.project-dropdown-summary {
+					gap: 12px;
+				}
+			}
+
+
+
+/* ==========================================
+   ENHANCED PROJECT CATEGORY DROPDOWN
+   ========================================== */
+
+.project-dropdown-summary {
+    list-style: none;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 18px 22px;
+    margin: 0;
+
+    cursor: pointer;
+
+    border: 1px solid rgba(122, 92, 240, 0.45);
+    border-left: 4px solid var(--accent-purple);
+    border-radius: 12px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(66, 21, 232, 0.18),
+        rgba(255, 255, 255, 0.025)
+    );
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Remove the default browser arrow */
+.project-dropdown-summary::-webkit-details-marker {
+    display: none;
+}
+
+.project-dropdown-summary::marker {
+    content: "";
+}
+
+/* Hover effect */
+.project-dropdown-summary:hover {
+    border-color: var(--accent-pink);
+    border-left-color: var(--accent-pink);
+
+    background: linear-gradient(
+        110deg,
+        rgba(66, 21, 232, 0.28),
+        rgba(249, 45, 187, 0.06)
+    );
+
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Category title and description */
+.project-dropdown-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+
+    color: #d8d2e8;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.project-dropdown-copy .project-category-heading {
+    margin: 0 !important;
+    padding: 0;
+
+    font-size: 1.2em;
+    line-height: 1.35;
+    color: #fff;
+}
+
+/* Circular dropdown arrow */
+.project-dropdown-chevron {
+    flex: 0 0 42px;
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 1.3em;
+    line-height: 1;
+
+    color: #fff;
+    background: var(--accent-purple);
+
+    border: 2px solid #000;
+    border-radius: 50%;
+
+    box-shadow: 3px 3px 0 #000;
+
+    transition:
+        transform 0.25s ease,
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Rotate arrow when expanded */
+.project-dropdown[open] .project-dropdown-chevron {
+    transform: rotate(180deg);
+}
+
+/* Highlight arrow on hover */
+.project-dropdown-summary:hover .project-dropdown-chevron {
+    background: var(--accent-pink);
+    color: var(--accent-ink);
+}
+
+/* Keyboard accessibility */
+.project-dropdown-summary:focus-visible {
+    outline: 3px solid var(--accent-pink);
+    outline-offset: 5px;
+}
+
+/* Expanded state */
+.project-dropdown[open] > .project-dropdown-summary {
+    margin-bottom: 1.5em;
+}
+
+/* Mobile adjustments */
+@media screen and (max-width: 600px) {
+    .project-dropdown-summary {
+        padding: 14px 15px;
+        gap: 12px;
+    }
+
+    .project-dropdown-copy .project-category-heading {
+        font-size: 1.05em;
+    }
+
+    .project-dropdown-chevron {
+        flex-basis: 36px;
+        width: 36px;
+        height: 36px;
+        font-size: 1.1em;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .project-dropdown-summary,
+    .project-dropdown-chevron {
+        transition: none;
+    }
+}
+
+
+
+
 		</style>
 	</head>
+
+
+
+	
 	<body class="is-preload">
 
 		<!-- Page Wrapper -->
@@ -321,7 +600,7 @@
 
 
 							<h2>Gino Freud D. Hobayan</h2>
-							<h3> </h3>
+							<h3>Building across software, data, and interactive experiences.</h3>
 							<p>
 
 
@@ -434,12 +713,12 @@
 											moving into tech.
 											<br />
 											Since then, I've completed several projects, 
-											finished the Google Data Analytics Professional Certificate, 
-											and completed a data analytics internship.
+											earned the Google Data Analytics Professional Certificate, 
+											and gained practical experience through a data analytics internship.
 											<br />
-											I've also been building a strong foundation in computer science by improving my knowledge in mathematics, 
-											actively developing and publishing games using Unity and C#, 
-											learning more about Unreal Engine and C++, and modeling 3D assets in Blender. 
+											I've also been building a strong foundation in computer science through mathematics and programming, 
+											while developing and publishing games using Unity and C#, 
+											exploring Unreal Engine and C++, and creating 3D assets in Blender.
 											<br />
 											I'm continuing to explore where my skills in data, software, and game development can take me.
 											<br />
@@ -564,7 +843,7 @@
 								<div class="inner">
 
 
-									<h2 class="major">Tools and Tech:</h2>
+									<h2 class="major">Tech and Tools:</h2>
 									<p>
 
 
@@ -601,6 +880,10 @@
 
 
 
+										</p>
+									</div>
+								</section>
+
 <!-- PROJECTS -->
 
 									<section id="projects" class="wrapper alt style1">
@@ -610,7 +893,17 @@
 									<h2 class="major">Projects:</h2>
 
 
-									<section class="features">
+									
+
+										<details class="project-dropdown" open>
+											<summary class="project-dropdown-summary">
+												<span class="project-dropdown-copy">
+													<h3 class="project-category-heading">Interactive Development and 3D Modeling</h3>
+												</span>
+												<span class="project-dropdown-chevron" aria-hidden="true">&#9662;</span>
+											</summary>
+										<section class="features">
+
 
 
 
@@ -618,7 +911,7 @@
 
 										<article>
 											<a href="https://gino-freud-hobayan.itch.io/survivors-mask" 
-											target="_blank" class="image"> <img src="images/SurvivorsMask-Menu.png" alt="" /></a>
+											target="_blank" class="image"> <img src="images/SurvivorsMask-Menu.png" alt="" / loading="lazy" decoding="async"></a>
 											<h3 class="major"> Survivor's Mask </h3>
 											<p>
 
@@ -639,9 +932,6 @@
 
 										- Shop, inventory, and item effect systems <br />
 
-
-												<br />
-
 											</p>
 											<a href="https://gino-freud-hobayan.itch.io/survivors-mask" 
 											target="_blank" class="button primary"> VIEW PROJECT </a>
@@ -656,7 +946,7 @@
 
 										<article>
 											<a href="https://skfb.ly/pHWqI" 
-											target="_blank" class="image"> <img src="images/Knight-screenshot-clean.png" alt="" /></a>
+											target="_blank" class="image"> <img src="images/Knight-screenshot-clean.png" alt="" / loading="lazy" decoding="async"></a>
 											<h3 class="major">3D Modeling in Blender <br />
 												Level Design in Unity 3D </h3>
 											<p>
@@ -694,9 +984,21 @@
 
 
 
-										<article>
+										
+										</section>
+										</details>
+
+										<details class="project-dropdown" open>
+											<summary class="project-dropdown-summary">
+												<span class="project-dropdown-copy">
+													<h3 class="project-category-heading">Software Development</h3>
+												</span>
+												<span class="project-dropdown-chevron" aria-hidden="true">&#9662;</span>
+											</summary>
+										<section class="features">
+<article>
 											<a href="https://sts-project-zeta.vercel.app/login" 
-											target="_blank" class="image"> <img src="images/STS-ReactJS-Group-Project.png" alt="" /></a>
+											target="_blank" class="image"> <img src="images/STS-ReactJS-Group-Project.png" alt="" / loading="lazy" decoding="async"></a>
 											<h3 class="major"> Student Life Manager website </h3>
 											<p>
 												<b> Assisted in the development of this all-in-one website/companion for college students </b>
@@ -704,10 +1006,8 @@
 												<b> (Full stack web application) </b>
 												<br /><br />
 
-													Task manager, budget tracker, and schedule planner in one dashboard, with an anonymous forum where
+													Task manager, budget tracker, schedule planner and an anonymous forum where
 													students can ask questions and share their experiences. 
-													
-													<br /><br />
 													This project was
 													built for college students who are tired of juggling multiple apps to keep their student life together. 
 													
@@ -729,32 +1029,32 @@
 
 
 
+										</section>
+										</details>
 
+										<details class="project-dropdown">
+											<summary class="project-dropdown-summary">
+												<span class="project-dropdown-copy">
+													<h3 class="project-category-heading">Data Analytics and Business Intelligence</h3>
 
-
-
-
-										
-										<article>
+													Click to view the rest of the projects.
+												</span>
+												<span class="project-dropdown-chevron" aria-hidden="true">&#9662;</span>
+											</summary>
+											<section class="features">
+<article>
 											<a href="https://github.com/Gino-Freud-Hobayan/Instacart-Analysis__SQL-Capstone-Project" 
-											target="_blank" class="image"> <img src="images/instacart present.png" alt="" /></a>
+											target="_blank" class="image"> <img src="images/instacart present.png" alt="" / loading="lazy" decoding="async"></a>
 											<h3 class="major">Instacart dataset Analysis </h3>
 											<p>
 												
 												Analyzed the dataset of a popular online grocery delivery service in the US using Microsoft SQL Server 
 												and visualized the data using a Tableau Dashboard.
 												<br /><br />
-
-												It was a great experience handling this 
-												extremely large dataset using SQL.<br /><br />
 												
 												- 5 tables<br />
 												- 19 columns<br />
 												- 34,000,000 + rows<br />
-
-
-												<br /><br />
-												<b> This Capstone Project also has a 10 minute live video presentation posted on YouTube! </b>
 
 											</p>
 											<a href="https://github.com/Gino-Freud-Hobayan/Instacart-Analysis__SQL-Capstone-Project" 
@@ -767,13 +1067,13 @@
 
 										<article>
 											<a href="https://public.tableau.com/app/profile/gino.freud.hobayan" 
-											target="_blank" class="image"><img src="images/Tableau-white.png" alt="" /></a>
+											target="_blank" class="image"><img src="images/Tableau-white.png" alt="" / loading="lazy" decoding="async"></a>
 											<h3 class="major">Tableau Dashboards</h3>
 											<p>A collection of the Data visualizations and Dashboards I've made
 												for my Capstone Projects using the Business Intelligence tool: Tableau.
 												<br /><br />
 
-												I published the following on Tableau Public: <br />
+												Published the following on Tableau Public: <br />
 												- Instacart dataset analysis <br />
 												- Exploratory Data Analysis - Retail <br /> 
 												
@@ -790,7 +1090,7 @@
 
 										<article>
 											<a href="https://youtu.be/jvPdYeK8zqw" 
-											target="_blank" class="image"><img src="images/EDA Retail thumbnail.png" alt="" /></a>
+											target="_blank" class="image"><img src="images/EDA Retail thumbnail.png" alt="" / loading="lazy" decoding="async"></a>
 											<h3 class="major">Exploratory Data Analysis - Retail</h3>
 											<p>
 
@@ -826,7 +1126,7 @@
 
 										<article>
 											<a href="https://youtu.be/dStO09JZ5F4?si=1ScjkKKjTBWH0lZg" 
-											target="_blank" class="image"><img src="images/regression_line.png" alt="" /></a>
+											target="_blank" class="image"><img src="images/regression_line.png" alt="" / loading="lazy" decoding="async"></a>
 											<h3 class="major">Prediction using Supervised Machine Learning</h3>
 											<p>
 												
@@ -857,7 +1157,7 @@
 										
 										<article>
 											<a href="https://github.com/Gino-Freud-Hobayan/8WeekSQL_Challenge" 
-											target="_blank"class="image"><img src="images/Dannys Diner.png" alt="" /></a>
+											target="_blank"class="image"><img src="images/Dannys Diner.png" alt="" / loading="lazy" decoding="async"></a>
 											<h3 class="major">Danny's Diner </h3>
 											<p>
 										
@@ -882,11 +1182,10 @@
 										</article>
 
 
-
 										
 										<article>
 											<a href="https://github.com/Gino-Freud-Hobayan/8WeekSQL_Challenge/blob/main/2.)%20Pizza%20Runner/README.md" 
-											target="_blank"class="image"><img src="images/pizza_runner_pic.png" alt="" /></a>
+											target="_blank"class="image"><img src="images/pizza_runner_pic.png" alt="" / loading="lazy" decoding="async"></a>
 											<h3 class="major">Pizza Runner</h3>
 											<p>
 										
@@ -912,12 +1211,11 @@
 										</article>
 
 
-										
-										
+							
 
 										<article>
 											<a href="https://github.com/Gino-Freud-Hobayan/8WeekSQL_Challenge/tree/main/7.)%20Balanced%20Tree%20Clothing%20Store" 
-											target="_blank" class="image"><img src="images/Case Study 7.png" alt="" /></a>
+											target="_blank" class="image"><img src="images/Case Study 7.png" alt="" / loading="lazy" decoding="async"></a>
 											<h3 class="major">Balanced Tree Clothing Co.</h3>
 											<p>
 												
@@ -931,19 +1229,11 @@
 											target="_blank" class="button primary">VIEW CODE</a>
 										</article>
 										
-
-
-
-
-
-
-										
-
 									
 
 										<article>
 											<a href="https://github.com/Gino-Freud-Hobayan/Excel_Project_Dataset_Gino" 
-											target="_blank" class="image"><img src="images/Excel-Bike-Sales-Dashboard.png" alt="" /></a>
+											target="_blank" class="image"><img src="images/Excel-Bike-Sales-Dashboard.png" alt="" / loading="lazy" decoding="async"></a>
 											<h3 class="major">Bike Sales Dashboard (Excel) </h3>
 											<p>
 												Simple Excel project on Data Cleaning and Dashboard Creation.
@@ -960,14 +1250,13 @@
 
 
 
-					
-
+										</section>
+										</details>
 										</div>
-
-
 									</section>
 
-									
+
+
 
 <!-- EXPERIENCE -->
 
@@ -983,26 +1272,17 @@
 
 
 
-						<article>
-							<a href="https://www.linkedin.com/in/ginofreudhobayan/" 
-							target="_blank" class="image"> <img src="images/Thriday_logo.png" alt="" width="500"  height="300"/></a>
-							<h3 class="major">Data Analyst </h3>
-							<p>
-								Data Analyst at Thriday 
-								<br /><br />
-
-								Over the past three months, I gained hands-on experience with modular programming in Python, 
-								created over 20 SQL scripts for pipeline execution, and updated a data dictionary sync app using Python and Azure Functions.
-								<br /><br /> 
-								Additionally, I utilized Excel, Power Automate, and Power BI for data migration, monitoring, and dashboard editing, 
-								while gaining exposure in SQL (SQL Server and Azure SQL), NoSQL (CosmosDB), and SDLC environments (Development, QA, and Production)
-								in an Australian tech startup.
-								
-								
-
-							</p>
-
-						</article>
+			<article>
+				<a href="https://www.linkedin.com/in/ginofreudhobayan/" target="_blank" class="image">
+					<img src="images/Thriday_logo.png" alt="Thriday Logo" width="500" height="300" />
+				</a>
+				<h3 class="major">Data Analyst at Thriday</h3>
+				<ul class="experience-list">
+					<li>Built modular Python code, 20+ SQL pipeline scripts, and Azure Functions updates to automate data dictionary synchronization.</li>
+					<li>Executed data migrations, workflow monitoring, and BI dashboard updates using Power BI, Power Automate, and Excel.</li>
+					<li>Managed SQL (SQL Server, Azure SQL) and NoSQL (CosmosDB) workflows across Dev, QA, and Production SDLC environments for an Australian tech startup.</li>
+				</ul>
+			</article>
 
 
 
@@ -1014,7 +1294,12 @@
 							<h3 class="major">Data Science and Business Analytics Intern </h3>
 							<p>
 
-								Data Science and Business Analytics Intern at The Sparks Foundation.
+								Completed two data analytics projects: 
+								<br> 1. A prediction task using supervised machine learning 
+								<br> 2. An exploratory analysis of retail data presented through a Tableau dashboard. 
+								
+								<br>
+								These projects gave me practical experience in applying supervised machine learning, analyzing datasets, and communicating insights through data visualization using business intelligence tools.
 					
 								
 
@@ -1029,12 +1314,11 @@
 							<a href="https://www.linkedin.com/in/ginofreudhobayan/" 
 							target="_blank" class="image"> <img src="images/sunlife_logo2.png" alt=""  width="500"  height="300" /></a>
 							<h3 class="major">Financial Advisor </h3>
-							<p>
 
-								Financial Advisor at Sun Life of Canada Philippines Inc.
-							
-
-							</p>
+						<ul class="experience-list">
+							<li>Strengthened communication, presentation, and relationship-building skills through client engagement.</li>
+							<li>Developed empathy and the ability to understand client needs and communicate financial concepts clearly.</li>
+						</ul>							
 
 						</article>
 
@@ -1044,12 +1328,11 @@
 							<a href="https://www.linkedin.com/in/ginofreudhobayan/" 
 							target="_blank" class="image"> <img src="images/Empire Navigation inc.png" alt=""  width="500"  height="300"/></a>
 							<h3 class="major">Seafarer / Merchant Marine </h3>
-							<p>
 
-								Seafarer at Stella Marris Shipmanagement/Empire Navigation Inc.
-								
-
-							</p>
+							<ul class="experience-list">
+								<li>Developed operational discipline, resilience, and sound decision making in demanding and high pressure environments.</li>
+								<li>Strengthened adaptability and teamwork while collaborating with multicultural crews in an international setting.</li>
+							</ul>
 
 						</article>
 
@@ -1057,12 +1340,13 @@
 
 
 
-						</div>
+						</section>
 
 
 
 
 
+			</div>
 				</section>
 
 
@@ -1089,9 +1373,7 @@
 										<h3 class="major">Google Data Analytics Professional Certificate </h3>
 										<p>
 											
-<p>
-											
-											I completed the Google Data Analytics Professional Certificate, building hands-on skills 
+											Completed the Google Data Analytics Professional Certificate, building hands-on skills 
 											in SQL, Tableau, R, Google Sheets, and Excel. 
 											<br /><br />
 											
@@ -1104,7 +1386,6 @@
 
 										
 
-										</p>
 										<a href="https://www.coursera.org/account/accomplishments/professional-cert/Z8L4ZS9JEV7X" 
 										target="_blank" class="button primary">VIEW CERTIFICATE</a>
 									</article>
@@ -1113,33 +1394,16 @@
 
 
 									<article>
-										<a href="https://drive.google.com/drive/folders/1bm1W18TAGXojI2IHp__xf7eBKgKlVBRb?usp=sharing"
+										<a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/350d5fd40cd198ea05c26fdb41f88dd7b030bb26"
 										target="_blank" class="image"><img src="images/5. Analyzing Business Data.jpg" alt=""  width="300"  height="250" /></a>
 										<h3 class="major">DataCamp</h3>
-										<p>
-
-												Courses taken: <br />
-												1. Introduction to SQL  <br />
-												2. Intermediate SQL <br />
-												3. Joining Data in SQL         <br />
-												4. Data Manipulation in SQL        <br />
-												5. Analyzing Business Data in SQL   <br />
-												6. Reporting in SQL     <br />
-												7. Exploratory Data Analysis in Python    <br />
-												8. Data Preparation in Excel     <br />
-												9. Data Analysis in Excel    <br />
-												10. Cleaning data in SQL Server Databases <br />
-												11. Analyzing Customer Churn in Excel   <br />
-												12. Understanding Data Engineering   <br />
-
-											
-												<br />
-												Continuously sharpening the saw. <br />
-												Improving my skills in SQL, Excel, Python, and Statistics.
-											
-										</p>
+<ul class="experience-list">
+		<li><strong>SQL &amp; Databases:</strong> Mastered querying, joins, data manipulation, SQL Server cleaning, and business reporting (7 courses).</li>
+		<li><strong>Excel &amp; Business Analytics:</strong> Built data preparation, analysis, and customer churn modeling workflows (3 courses).</li>
+		<li><strong>Python &amp; Data Engineering:</strong> Applied exploratory data analysis (EDA) in Python alongside foundational data engineering principles.</li>
+	</ul>
 										<a href="https://drive.google.com/drive/folders/1bm1W18TAGXojI2IHp__xf7eBKgKlVBRb?usp=sharing" 
-										target="_blank" class="button primary"> VIEW CERTIFICATES </a>
+										target="_blank" class="button primary"> VIEW CERTIFICATE </a>
 									</article>
 
 
@@ -1151,16 +1415,9 @@
 										target="_blank" class="image"><img src="images/Statistics Udemy Cert.jpg" alt="" width="500"  height="300" /></a>
 										<h3 class="major">Statistics for Data Science and Business Analysis</h3>
 										<p>
-											
-											Learned more about: <br />
-											- Descriptive Statistics <br />
-											- Inferential Statistics <br />
-											- Hypothesis Testing  <br />
-											- Regression Analysis <br />
-											
+		
 
-									 											
-											
+									 																				
 										</p>
 										<a href="https://www.udemy.com/certificate/UC-d62fecbd-e63d-4311-aa4d-42700b365b8e/" 
 										target="_blank" class="button primary"> VIEW CERTIFICATE </a>
@@ -1173,18 +1430,9 @@
 									<article>
 										<a href="https://drive.google.com/drive/folders/1JNQiJER62XDQxwjf0vEFCuscH6TluzUS?usp=sharing"
 										target="_blank" class="image"><img src="images/Python Bootcamp.png" alt="" width="500"  height="300" /></a>
-										<h3 class="major">Data Vanguard (Python and SQL Bootcamp)</h3>
+										<h3 class="major">Data Vanguard <br> (Python and SQL Bootcamp)</h3>
 										<p>
-											
-											Learned a lot about Python and SQL from this Bootcamp.
-											<br /><br />
-
-											Also made projects about SQL and Python:<br />
-											- Instacart Dataset Analysis (SQL) <br />
-											- COVID-19 Cases in the City of Manila <br />
-
-											
-											
+																				
 											
 										</p>
 										<a href="https://drive.google.com/drive/folders/1JNQiJER62XDQxwjf0vEFCuscH6TluzUS?usp=sharing" 
@@ -1198,17 +1446,16 @@
 
 
 									
-								</div>
+								</section>
 
 										
+			</div>
 							</section>
 
 				
 					<!-- edit 1 -->
-					</section>
 
 
-				</section>
 
 
 				<!-- edit 2 -->
