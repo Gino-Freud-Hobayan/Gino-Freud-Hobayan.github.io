@@ -27,7 +27,7 @@
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 
 		<!-- Accent font: used for section headings and the Featured Project pill -->
-		<link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:wght@700&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Inclusive+Sans:wght@700&amp;display=swap" rel="stylesheet">
 
 		<!-- 
 			Sitewide accent theme
@@ -619,7 +619,99 @@
 						<!-- One -->
 							<section id="one" class="wrapper spotlight style1">
 								<style>
-									.bio-toggle {
+									
+									/* Comic-book greeting: pink speech panel with a purple offset and a tail aimed at the portrait. */
+									.gino-greeting {
+										position: relative;
+										display: table;
+										max-width: calc(100% - 28px);
+										margin: 0 auto 1.5em;
+										padding: 0.48em 1.05em 0.42em;
+										border: 3px solid #05020b;
+										border-radius: 5px 14px 5px 14px;
+										background-color: var(--accent-pink);
+										background-image: radial-gradient(rgba(66, 21, 232, 0.32) 1px, transparent 1.35px);
+										background-size: 7px 7px;
+										color: var(--accent-ink);
+										box-shadow: 5px 5px 0 var(--accent-purple), 8px 8px 0 #05020b;
+										font-family: 'Bangers', Impact, sans-serif;
+										font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+										letter-spacing: 0.045em;
+										line-height: 1.12;
+										text-align: center;
+										text-transform: uppercase;
+										transform: rotate(-1deg);
+										z-index: 0;
+									}
+									.gino-greeting span {
+										position: relative;
+										z-index: 2;
+										display: block;
+									}
+									/* Outer black tail + smaller pink fill create a crisp comic outline. */
+									.gino-greeting::before,
+									.gino-greeting::after {
+										content: '';
+										position: absolute;
+										top: 50%;
+										transform: translateY(-50%);
+										clip-path: polygon(0 0, 100% 50%, 0 100%);
+									}
+									.gino-greeting::before {
+										right: -20px;
+										width: 22px;
+										height: 24px;
+										background: #05020b;
+										z-index: 0;
+									}
+									.gino-greeting::after {
+										right: -16px;
+										width: 18px;
+										height: 16px;
+										background: var(--accent-pink);
+										z-index: 1;
+									}
+									@media screen and (max-width: 736px) {
+										/* On narrow screens the portrait stacks above the text, so the bubble tail turns upward. */
+										.gino-greeting {
+											margin-top: 1.15em;
+											margin-bottom: 1.25em;
+										}
+										.gino-greeting::before,
+										.gino-greeting::after {
+											left: 22%;
+											right: auto;
+											top: auto;
+											transform: none;
+											clip-path: polygon(50% 0, 100% 100%, 0 100%);
+										}
+										.gino-greeting::before {
+											top: -22px;
+											width: 24px;
+											height: 22px;
+										}
+										.gino-greeting::after {
+											top: -16px;
+											left: calc(22% + 4px);
+											width: 16px;
+											height: 16px;
+										}
+									}
+
+
+
+/* Responsive comic greeting alignment */
+@media screen and (min-width: 737px) {
+    .gino-greeting {
+        margin-left: auto;
+        margin-right: clamp(0.5rem, 1.5vw, 1rem);
+        transform: rotate(-1deg);
+    }
+}
+
+
+
+.bio-toggle {
 										display: inline-flex;
 										align-items: center;
 										gap: 8px;
@@ -682,9 +774,8 @@
 									target="_blank" class="image"><img src="images/Gino selfie - Nov 2026.jpg" alt="" /></a>
 									<div class="content">
 									<h2 class="major">About me</h2>
-									<p>
-										Hi there! I'm Gino!
-									</br></br>
+									<p class="gino-greeting"><span>Hi there! I'm Gino!</span></p>
+									<p class="intro-copy">
 										I'm a tech professional working across data analysis, software development, and game development.
 										I've built projects ranging from large scale SQL analytics to published indie titles and game jam entries, and I'm currently
 										exploring where these skills can take me next.
@@ -822,7 +913,7 @@
 
 									</p>
 									<a href="https://itch.io/jam/gmtk-jam-2026/rate/4801817" 
-									target="_blank" class="special"> PLAY GAME </a>
+									target="_blank" class="special"> VIEW PROJECT</a>
 								</div>
 							</div>
 
@@ -1315,12 +1406,12 @@
 							target="_blank" class="image"> <img src="images/sunlife_logo2.png" alt=""  width="500"  height="300" /></a>
 							<h3 class="major">Financial Advisor </h3>
 
-						<ul class="experience-list">
-							<li>Strengthened communication, presentation, and relationship-building skills through client engagement.</li>
-							<li>Developed empathy and the ability to understand client needs and communicate financial concepts clearly.</li>
-						</ul>							
-
-						</article>
+							<ul class="experience-list">
+									<li><strong>Client Education & Literacy:</strong> Educated clients on financial literacy, insurance, and investment instruments (stocks, bonds, mutual funds) to empower informed decision-making.</li>
+									<li><strong>Tailored Financial Planning:</strong> Assessed individual risk tolerance and built personalized financial and risk-management plans aligned with long-term goals.</li>
+									<li><strong>Consultative Communication:</strong> Strengthened presentation, active listening, and relationship-building skills by translating complex financial concepts into clear, actionable advice.</li>
+								</ul>
+							</article>
 
 
 
@@ -1330,11 +1421,11 @@
 							<h3 class="major">Seafarer / Merchant Marine </h3>
 
 							<ul class="experience-list">
-								<li>Developed operational discipline, resilience, and sound decision making in demanding and high pressure environments.</li>
-								<li>Strengthened adaptability and teamwork while collaborating with multicultural crews in an international setting.</li>
-							</ul>
-
-						</article>
+									<li><strong>High Pressure Decision Making:</strong> Maintained safe navigation watches and managed volatile cargo operations aboard 30,000 GRT oil-chemical tankers, building calm execution and operational discipline in zero-margin environments.</li>
+									<li><strong>Risk, Compliance & Systems Precision:</strong> Enforced strict international safety and environmental protocols (SOLAS, MARPOL), hazardous gas monitoring where accuracy was mission critical.</li>
+									<li><strong>Cross Cultural Teamwork & Coordination:</strong> Collaborated seamlessly with multicultural crews and international port authorities across worldwide routes.</li>
+								</ul>
+							</article>
 
 
 
@@ -1378,9 +1469,7 @@
 											<br /><br />
 											
 											For my Capstone Project, "Cyclistic Bike-Share", I cleaned, analyzed, and visualized 
-											real ride data to uncover patterns between casual riders and annual members. 
-											<br /><br />
-											
+											real ride data to uncover patterns between casual riders and annual members. 											
 
 										</p>
 
@@ -1398,7 +1487,7 @@
 										target="_blank" class="image"><img src="images/5. Analyzing Business Data.jpg" alt=""  width="300"  height="250" /></a>
 										<h3 class="major">DataCamp</h3>
 <ul class="experience-list">
-		<li><strong>SQL &amp; Databases:</strong> Mastered querying, joins, data manipulation, SQL Server cleaning, and business reporting (7 courses).</li>
+		<li><strong>SQL &amp; Databases:</strong> Completed coursework about querying, joins, data manipulation, SQL Server cleaning, and business reporting (7 courses).</li>
 		<li><strong>Excel &amp; Business Analytics:</strong> Built data preparation, analysis, and customer churn modeling workflows (3 courses).</li>
 		<li><strong>Python &amp; Data Engineering:</strong> Applied exploratory data analysis (EDA) in Python alongside foundational data engineering principles.</li>
 	</ul>
