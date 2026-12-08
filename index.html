@@ -65,6 +65,11 @@
 			#footer {
 				background: var(--accent-ink) !important;
 			}
+			
+			/* Remove dotted borders beneath social media icons */
+			#footer .inner > p a {
+				border-bottom: none !important;
+			}
 
 			/* The template's diagonal section dividers are separate ::before/::after elements with the old blue baked into an inline SVG image, not a plain background-color. Recoloring them here so they match the ink-purple sections above instead of the leftover template blue. */
 			.wrapper:before,
@@ -128,44 +133,43 @@
 				background-color: var(--accent-ink) !important;
 				background-image: none !important;
 			}
-
-			/* Keep the full name bold and consistent; use pink only for the first name. */
+			/* Keep the name bold and add a short purple accent over the existing divider. */
 			#banner h2 {
+				position: relative;
 				font-weight: 700;
+				border-bottom: solid 2px rgba(255, 255, 255, 0.125);
+				padding-bottom: 0.4em;
+			}
+			#banner h2::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				bottom: -2px;
+				width: 60px;
+				height: 4px;
+				background: var(--accent-purple);
+				border-radius: 2px;
 			}
 			#banner .banner-name-accent {
-				color: var(--accent-pink);
+				color: var(--accent-white);
 				font-weight: 700;
 			}
-
-			/* Header nav bar, split by scroll state.
-			#header.alt = at the top, over the banner (this is the template's own state,
-			toggled by main.js as you scroll). Pink background, black text here.
-			#header:not(.alt) = scrolled past the banner. Background fades to the same
-			ink as the page (blends in instead of staying solid pink), and the nav text
-			switches to pink so it stays readable against the dark background. The
-			background-color transition is already defined on #header in main.css, so
-			this crossfades instead of jump-cutting. */
-			#header.alt {
-				background-color: var(--accent-pink) !important;
-			}
-			#header.alt h1 a,
-			#header.alt nav a {
-				color: var(--accent-ink) !important;
-			}
-			#header.alt nav a:hover {
-				color: #fff !important;
-			}
-
+			/* Keep the header visually integrated with the dark page in both scroll states. */
+			#header.alt,
 			#header:not(.alt) {
 				background-color: var(--accent-ink) !important;
 			}
+			/* Keep the site name and navigation labels pink at all times. */
+			#header.alt h1 a,
+			#header.alt nav a,
 			#header:not(.alt) h1 a,
 			#header:not(.alt) nav a {
 				color: var(--accent-pink) !important;
 			}
-			#header:not(.alt) nav a:hover {
-				color: #fff !important;
+			#header h1 a:hover,
+			#header nav a:hover {
+				color: var(--accent-pink) !important;
+				opacity: 0.8;
 			}
 
 			/* Belt-and-suspenders: ID + class scoped rules for every actual section on this page, guaranteed to out-specificity anything else that could still be painting a triangle gray */
@@ -625,6 +629,107 @@
 
 
 
+
+
+			/* Professional, text-first experience timeline. Scoped to this section only. */
+			#experience .experience-timeline {
+				max-width: 960px;
+				margin: 2rem 0 0;
+			}
+			#experience .experience-entry {
+				display: grid;
+				grid-template-columns: 60px minmax(0, 1fr);
+				align-items: start;
+				column-gap: 1.25rem;
+				padding: 1.5rem 0;
+				border-bottom: 1px solid rgba(255,255,255,0.16);
+				background: transparent;
+				box-shadow: none;
+				border-left: 0;
+				border-right: 0;
+				border-top: 0;
+				border-radius: 0;
+				transform: none;
+				transition: none;
+			}
+			#experience .experience-entry:first-child {
+				padding-top: 0;
+			}
+			#experience .experience-entry:last-child {
+				padding-bottom: 0;
+				border-bottom: 0;
+			}
+			#experience .experience-logo {
+				width: 56px;
+				height: 56px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding: 5px;
+				background: #fff;
+				border: 1px solid rgba(255,255,255,0.2);
+				border-radius: 10px;
+				box-sizing: border-box;
+			}
+			#experience .experience-logo img {
+				display: block;
+				max-width: 100%;
+				max-height: 100%;
+				width: auto;
+				height: auto;
+				object-fit: contain;
+			}
+			#experience .experience-role {
+				margin: 0 0 0.2rem;
+				color: #fff;
+				font-family: 'Inclusive Sans', sans-serif;
+				font-size: 1.2rem;
+				font-weight: 700;
+				line-height: 1.35;
+			}
+			#experience .experience-company {
+				margin: 0 0 0.75rem;
+				color: #c7bce0;
+				font-size: 0.95rem;
+				font-weight: 600;
+				letter-spacing: 0.015em;
+			}
+			#experience .experience-list {
+				margin: 0;
+				padding-left: 1.25rem;
+				list-style: disc;
+			}
+			#experience .experience-list li {
+				margin: 0.35rem 0;
+				padding-left: 0.15rem;
+				color: #e8e4f5;
+				line-height: 1.6;
+			}
+			@media screen and (max-width: 600px) {
+				#experience .experience-timeline {
+					margin-top: 1.5rem;
+				}
+				#experience .experience-entry {
+					grid-template-columns: 46px minmax(0, 1fr);
+					column-gap: 0.9rem;
+					padding: 1.25rem 0;
+				}
+				#experience .experience-logo {
+					width: 44px;
+					height: 44px;
+					padding: 4px;
+					border-radius: 8px;
+				}
+				#experience .experience-role {
+					font-size: 1.05rem;
+				}
+				#experience .experience-company {
+					font-size: 0.88rem;
+				}
+				#experience .experience-list li {
+					font-size: 0.92rem;
+				}
+			}
 		</style>
 	</head>
 
@@ -1458,98 +1563,71 @@
 
 		<section id="experience" class="wrapper alt style1">
 			<div class="inner">
-
-
 				<h2 class="major">Experience:</h2>
-				
 
-
-					<section class="features">
-
-
-
-			<article>
-				<a href="https://www.linkedin.com/in/ginofreudhobayan/" target="_blank" class="image" rel="noopener noreferrer">
-					<img src="images/Thriday_logo.png" alt="Thriday Logo" width="500" height="300" />
-				</a>
-				<h3 class="major">Data Analyst at Thriday</h3>
-				<ul class="experience-list">
-					<li>Built modular Python code, 20+ SQL pipeline scripts, and Azure Functions updates to automate data dictionary synchronization.</li>
-					<li>Executed data migrations, workflow monitoring, and BI dashboard updates using Power BI, Power Automate, and Excel.</li>
-					<li>Managed SQL (SQL Server, Azure SQL) and NoSQL (CosmosDB) workflows across Dev, QA, and Production SDLC environments for an Australian tech startup.</li>
-				</ul>
-			</article>
-
-
-
-
-
-						<article>
-							<a href="https://www.linkedin.com/in/ginofreudhobayan/" 
-							target="_blank" class="image" rel="noopener noreferrer"> <img src="images/TSF_logo3.png" alt="" width="500"  height="300"/></a>
-							<h3 class="major">Data Science and Business Analytics Intern </h3>
-							<p>
-
-								Completed two data analytics projects: 
-								<br> 1. A prediction task using supervised machine learning 
-								<br> 2. An exploratory analysis of retail data presented through a Tableau dashboard. 
-								
-								<br>
-								These projects gave me practical experience in applying supervised machine learning, analyzing datasets, and communicating insights through data visualization using business intelligence tools.
-					
-								
-
-							</p>
-
-						</article>
-
-
-
-
-						<article>
-							<a href="https://www.linkedin.com/in/ginofreudhobayan/" 
-							target="_blank" class="image" rel="noopener noreferrer"> <img src="images/sunlife_logo2.png" alt=""  width="500"  height="300" /></a>
-							<h3 class="major">Financial Advisor </h3>
-
+				<div class="experience-timeline">
+					<article class="experience-entry">
+						<div class="experience-logo" aria-hidden="true">
+							<img src="images/Thriday_logo.png" alt="" loading="lazy" decoding="async">
+						</div>
+						<div class="experience-details">
+							<h3 class="experience-role">Data Analyst</h3>
+							<p class="experience-company">Thriday</p>
 							<ul class="experience-list">
-									<li><strong>Client Education & Literacy:</strong> Educated clients on financial literacy, insurance, and investment instruments (stocks, bonds, mutual funds) to empower informed decision-making.</li>
-									<li><strong>Tailored Financial Planning:</strong> Assessed individual risk tolerance and built personalized financial and risk-management plans aligned with long-term goals.</li>
-									<li><strong>Consultative Communication:</strong> Strengthened presentation, active listening, and relationship-building skills by translating complex financial concepts into clear, actionable advice.</li>
-								</ul>
-							</article>
+								<li>Built modular Python code, 20+ SQL pipeline scripts, and Azure Functions updates to automate data dictionary synchronization.</li>
+								<li>Executed data migrations, workflow monitoring, and BI dashboard updates using Power BI, Power Automate, and Excel.</li>
+								<li>Managed SQL (SQL Server, Azure SQL) and NoSQL (CosmosDB) workflows across Dev, QA, and Production SDLC environments for an Australian tech startup.</li>
+							</ul>
+						</div>
+					</article>
 
-
-
-						<article>
-							<a href="https://www.linkedin.com/in/ginofreudhobayan/" 
-							target="_blank" class="image" rel="noopener noreferrer"> <img src="images/Empire Navigation inc.png" alt=""  width="500"  height="300"/></a>
-							<h3 class="major">Seafarer / Merchant Marine </h3>
-
+					<article class="experience-entry">
+						<div class="experience-logo" aria-hidden="true">
+							<img src="images/TSF_logo3.png" alt="" loading="lazy" decoding="async">
+						</div>
+						<div class="experience-details">
+							<h3 class="experience-role">Data Science &amp; Business Analytics Intern</h3>
+							<p class="experience-company">The Sparks Foundation</p>
 							<ul class="experience-list">
-									<li><strong>High Pressure Decision Making:</strong> Maintained safe navigation watches and managed volatile cargo operations aboard 30,000 GRT oil-chemical tankers, building calm execution and operational discipline in zero-margin environments.</li>
-									<li><strong>Risk, Compliance & Systems Precision:</strong> Enforced strict international safety and environmental protocols (SOLAS, MARPOL), and hazardous gas monitoring where accuracy was mission critical.</li>
-									<li><strong>Cross Cultural Teamwork & Coordination:</strong> Collaborated seamlessly with multicultural crews and international port authorities across worldwide routes.</li>
-								</ul>
-							</article>
+								<li>Built a supervised machine learning model to predict student exam scores based on study hours.</li>
+								<li>Conducted exploratory data analysis on retail data and presented findings through a Tableau dashboard.</li>
+							</ul>
+						</div>
+					</article>
 
+					<article class="experience-entry">
+						<div class="experience-logo" aria-hidden="true">
+							<img src="images/sunlife_logo2.png" alt="" loading="lazy" decoding="async">
+						</div>
+						<div class="experience-details">
+							<h3 class="experience-role">Financial Advisor</h3>
+							<p class="experience-company">Sunlife Philippines</p>
+							<ul class="experience-list">
+								<li>Educated clients on financial literacy, insurance, and investment instruments (stocks, bonds, mutual funds) to empower informed decision-making.</li>
+								<li>Assessed individual risk tolerance and built personalized financial and risk-management plans aligned with long-term goals.</li>
+								<li>Strengthened presentation, active listening, and relationship-building skills by translating complex financial concepts into clear, actionable advice.</li>
+							</ul>
+						</div>
+					</article>
 
-
-
-
-						</section>
-
-
-
-
-
+					<article class="experience-entry">
+						<div class="experience-logo" aria-hidden="true">
+							<img src="images/Empire Navigation inc.png" alt="" loading="lazy" decoding="async">
+						</div>
+						<div class="experience-details">
+							<h3 class="experience-role">Seafarer/Merchant Marine</h3>
+							<p class="experience-company">Empire Navigation</p>
+							<ul class="experience-list">
+								<li>Maintained safe navigation watches and managed volatile cargo operations aboard 30,000 GRT oil-chemical tankers, building calm execution and operational discipline in zero-margin environments.</li>
+								<li>Enforced strict international safety and environmental protocols (SOLAS, MARPOL), and hazardous gas monitoring where accuracy was mission critical.</li>
+								<li>Collaborated seamlessly with multicultural crews and international port authorities across worldwide routes.</li>
+							</ul>
+						</div>
+					</article>
+				</div>
 			</div>
-				</section>
+		</section>
 
-
-
-
-
-									
 
 <!-- CERTIFICATES -->
 
@@ -1710,13 +1788,13 @@
 
 							<div class="logo">
 
-
+<!-- 
 								<a href="https://www.flaticon.com/free-icons/data" title="data icons">Data icons created by Freepik - Flaticon</a>
 								<br />
 								<a href="https://www.flaticon.com/free-icons/analysis" target="_blank" title="analysis icons" rel="noopener noreferrer">Analysis icons created by Freepik - Flaticon</a>
 								<br />
 								<a href="https://www.flaticon.com/free-icons/graphic" target="_blank" title="graphic icons" rel="noopener noreferrer">Graphic icons created by Freepik - Flaticon</a>
-							
+-->							
 							
 							</div>
 
