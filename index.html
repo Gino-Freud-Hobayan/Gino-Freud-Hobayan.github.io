@@ -150,9 +150,26 @@
 				background: var(--accent-purple);
 				border-radius: 2px;
 			}
+
+			/* Hero tagline */
+			#banner h3 {
+				font-size: clamp(1.3rem, 1.8vw, 1.6rem);
+				font-weight: 700;
+				line-height: 1.45;
+				letter-spacing: -0.02em;
+				max-width: 1100px;
+			}
+
 			#banner .banner-name-accent {
 				color: var(--accent-white);
 				font-weight: 700;
+			}
+			/* Keep the hero tagline large, but use sentence case for easier reading. */
+			#banner h3 {
+				text-transform: none !important;
+				letter-spacing: normal;
+				line-height: 1.45;
+				font-weight: 500;
 			}
 			/* Keep the header visually integrated with the dark page in both scroll states. */
 			#header.alt,
@@ -815,10 +832,9 @@
 							
 
 							<h2><span class="banner-name-accent">Gino</span> Freud D. Hobayan</h2>
-							<h3>  
-I develop software and analyze data, driven by a passion for creating interactive experiences that capture the wonder and emotion of the stories and worlds I grew up loving.
-
-							</h3>
+							<h3 class="banner-tagline">
+				I develop software and analyze data, driven by a passion for creating interactive experiences that capture the wonder and emotion of the stories and worlds I grew up loving.
+			</h3>
 						</div>
 					</section>
 
