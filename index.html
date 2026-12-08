@@ -464,6 +464,79 @@
     color: #fff;
 }
 
+
+/* Technology logos inside project category headers */
+.project-tech-logos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 7px;
+}
+
+.project-tech-logos img {
+    display: block;
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+/* Keep the logo row compact on smaller screens */
+@media screen and (max-width: 600px) {
+    .project-tech-logos {
+        gap: 10px;
+    }
+
+    .project-tech-logos img {
+        width: 21px;
+        height: 21px;
+    }
+}
+
+/* Responsive SVG grid for the Tech and Tools section */
+.tech-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2.8vw, 2rem);
+    align-items: center;
+    max-width: 760px;
+    margin: 1.5em 0 1em;
+}
+
+.tech-tool-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 110px;
+}
+
+.tech-tool-item img {
+    display: block;
+    width: clamp(60px, 7vw, 88px);
+    height: clamp(60px, 7vw, 88px);
+    object-fit: contain;
+}
+
+/* Two-column layout on phones */
+@media screen and (max-width: 600px) {
+    .tech-tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 360px;
+        gap: 1.25rem 1.5rem;
+    }
+
+    .tech-tool-item {
+        min-height: 88px;
+    }
+
+    .tech-tool-item img {
+        width: 66px;
+        height: 66px;
+    }
+}
+
 /* Circular dropdown arrow */
 .project-dropdown-chevron {
     flex: 0 0 42px;
@@ -935,43 +1008,56 @@
 
 
 									<h2 class="major">Tech and Tools:</h2>
-									<p>
-
-
-										<img src="images/Unity-engine-logo.png" alt="Tableau Logo" width="220" height="80" class="logo">
-										
-
-										<img src="images/c-sharp logo.png" alt="C# Logo" width="100" height="100" class="logo">
-										
-
-										<img src="images/blender_icon_1024x1024.png" alt="Tableau Logo" width="100" height="100" class="logo">
-
-										
-										<img src="images/C++ logo.png" alt="C++ Logo" width="100" height="100" class="logo">
-										
-
-
-										
-										<br /> <br />
-
-										<img src="images/Python_logo.png" alt="Python Logo" width="100" height="100" class="logo">
-
-
-
-										<img src="images/Microsoft_Excel-Logo.wine.png" alt="Excel Logo" width="110" height="90" class="logo">
-
-										
-										<img src="images/MS-SQL-LOGO.png" alt="SQL Server Logo" width="120" height="100" class="logo">
-										<img src="images/Tableau-white.png" alt="Tableau Logo" width="140" height="100" class="logo">
-										
-										<img src="images/PowerBI_img.png" alt="Tableau Logo" width="140" height="100" class="logo">
-
-										
-										<br /><br /><br /><br />
-
-
-
-										</p>
+                                    <div class="tech-tools-grid" aria-label="Technologies and tools">
+                                        <div class="tech-tool-item">
+                                            <img src="images/tech-svg-icons/unity.svg"
+                                                 alt="Unity" title="Unity"
+                                                 width="88" height="88"
+                                                 loading="lazy" decoding="async">
+                                        </div>
+                                        <div class="tech-tool-item">
+                                            <img src="images/tech-svg-icons/c-sharp.svg"
+                                                 alt="C sharp" title="C#"
+                                                 width="88" height="88"
+                                                 loading="lazy" decoding="async">
+                                        </div>
+                                        <div class="tech-tool-item">
+                                            <img src="images/tech-svg-icons/blender.svg"
+                                                 alt="Blender" title="Blender"
+                                                 width="88" height="88"
+                                                 loading="lazy" decoding="async">
+                                        </div>
+                                        <div class="tech-tool-item">
+                                            <img src="images/tech-svg-icons/cplusplus.svg"
+                                                 alt="C plus plus" title="C++"
+                                                 width="88" height="88"
+                                                 loading="lazy" decoding="async">
+                                        </div>
+                                        <div class="tech-tool-item">
+                                            <img src="images/tech-svg-icons/python.svg"
+                                                 alt="Python" title="Python"
+                                                 width="88" height="88"
+                                                 loading="lazy" decoding="async">
+                                        </div>
+                                        <div class="tech-tool-item">
+                                            <img src="images/tech-svg-icons/microsoft-excel.svg"
+                                                 alt="Microsoft Excel" title="Microsoft Excel"
+                                                 width="88" height="88"
+                                                 loading="lazy" decoding="async">
+                                        </div>
+                                        <div class="tech-tool-item">
+                                            <img src="images/tech-svg-icons/microsoft-sql-server.svg"
+                                                 alt="Microsoft SQL Server" title="Microsoft SQL Server"
+                                                 width="88" height="88"
+                                                 loading="lazy" decoding="async">
+                                        </div>
+                                        <div class="tech-tool-item">
+                                            <img src="images/tech-svg-icons/tableau-icon.svg"
+                                                 alt="Tableau" title="Tableau"
+                                                 width="88" height="88"
+                                                 loading="lazy" decoding="async">
+                                        </div>
+                                    </div>
 									</div>
 								</section>
 
@@ -986,10 +1072,15 @@
 
 									
 
-										<details class="project-dropdown" open>
+										<details class="project-dropdown">
 											<summary class="project-dropdown-summary">
 												<span class="project-dropdown-copy">
-													<h3 class="project-category-heading">Interactive Development and 3D Modeling</h3>
+													<h3 class="project-category-heading">Game Development and 3D Modeling</h3>
+                                                <div class="project-tech-logos" role="group" aria-label="Technologies: Unity, C sharp, and Blender">
+                                                    <img src="images/tech-svg-icons/unity.svg" alt="Unity" title="Unity" width="23" height="23" loading="lazy" decoding="async">
+                                                    <img src="images/tech-svg-icons/c-sharp.svg" alt="C sharp" title="C#" width="23" height="23" loading="lazy" decoding="async">
+                                                    <img src="images/tech-svg-icons/blender.svg" alt="Blender" title="Blender" width="23" height="23" loading="lazy" decoding="async">
+                                                </div>
 												</span>
 												<span class="project-dropdown-chevron" aria-hidden="true">&#9662;</span>
 											</summary>
@@ -1079,10 +1170,15 @@
 										</section>
 										</details>
 
-										<details class="project-dropdown" open>
+										<details class="project-dropdown">
 											<summary class="project-dropdown-summary">
 												<span class="project-dropdown-copy">
 													<h3 class="project-category-heading">Software Development</h3>
+                                                <div class="project-tech-logos" role="group" aria-label="Technologies: React, Next.js, and Supabase">
+                                                    <img src="images/tech-svg-icons/react.svg" alt="React" title="React" width="23" height="23" loading="lazy" decoding="async">
+                                                    <img src="images/tech-svg-icons/nextjs-icon.svg" alt="Next.js" title="Next.js" width="23" height="23" loading="lazy" decoding="async">
+                                                    <img src="images/tech-svg-icons/supabase-icon.svg" alt="Supabase" title="Supabase" width="23" height="23" loading="lazy" decoding="async">
+                                                </div>
 												</span>
 												<span class="project-dropdown-chevron" aria-hidden="true">&#9662;</span>
 											</summary>
@@ -1127,8 +1223,14 @@
 											<summary class="project-dropdown-summary">
 												<span class="project-dropdown-copy">
 													<h3 class="project-category-heading">Data Analytics and Business Intelligence</h3>
+                                                <div class="project-tech-logos" role="group" aria-label="Technologies: Microsoft SQL Server, Python, Tableau, and Excel">
+                                                    <img src="images/tech-svg-icons/microsoft-sql-server.svg" alt="Microsoft SQL Server" title="Microsoft SQL Server" width="23" height="23" loading="lazy" decoding="async">
+                                                    <img src="images/tech-svg-icons/python.svg" alt="Python" title="Python" width="23" height="23" loading="lazy" decoding="async">
+                                                    <img src="images/tech-svg-icons/tableau-icon.svg" alt="Tableau" title="Tableau" width="23" height="23" loading="lazy" decoding="async">
+                                                    <img src="images/tech-svg-icons/microsoft-excel.svg" alt="Microsoft Excel" title="Microsoft Excel" width="23" height="23" loading="lazy" decoding="async">
+                                                </div>
 
-													Click to view the rest of the projects.
+													
 												</span>
 												<span class="project-dropdown-chevron" aria-hidden="true">&#9662;</span>
 											</summary>
@@ -1422,7 +1524,7 @@
 
 							<ul class="experience-list">
 									<li><strong>High Pressure Decision Making:</strong> Maintained safe navigation watches and managed volatile cargo operations aboard 30,000 GRT oil-chemical tankers, building calm execution and operational discipline in zero-margin environments.</li>
-									<li><strong>Risk, Compliance & Systems Precision:</strong> Enforced strict international safety and environmental protocols (SOLAS, MARPOL), hazardous gas monitoring where accuracy was mission critical.</li>
+									<li><strong>Risk, Compliance & Systems Precision:</strong> Enforced strict international safety and environmental protocols (SOLAS, MARPOL), and hazardous gas monitoring where accuracy was mission critical.</li>
 									<li><strong>Cross Cultural Teamwork & Coordination:</strong> Collaborated seamlessly with multicultural crews and international port authorities across worldwide routes.</li>
 								</ul>
 							</article>
@@ -1450,7 +1552,7 @@
 
 									<section id="certificates" class="wrapper alt style1">
 									<div class="inner">
-										<h2 class="major">Certificates</h2>
+										<h2 class="major">Certificates:</h2>
 
 
 
@@ -1574,24 +1676,24 @@
 
 									
 									<a href="https://www.linkedin.com/in/ginofreudhobayan/" target="_blank">
-										<img src="images/LinkedIn_icon_circle.svg.png" alt="LinkedIn Icon" width="120" height="120" class="logo">
+										<img src="images/LinkedIn_icon_circle.svg.png" alt="LinkedIn Icon" width="100" height="100" class="logo">
 									</a>
 								
 
 
 									<a href="https://github.com/Gino-Freud-Hobayan/" target="_blank">
-										<img src="images/GitHub-Mark.png" alt="GitHub Icon" width="120" height="120" class="logo">
+										<img src="images/GitHub-Mark.png" alt="GitHub Icon" width="100" height="100" class="logo">
 									</a>
 
 
 									<a href="https://gino-freud-hobayan.itch.io/" target="_blank">
-										<img src="images/app-icon.png" alt="ItchIo" width="120" height="120" class="logo">
+										<img src="images/app-icon.png" alt="ItchIo" width="100" height="100" class="logo">
 									</a>									
 									
 
 								
 									<a href="https://www.facebook.com/gino.hobayan" target="_blank">
-										<img src="images/facebook-logo-3-1.png" alt="Facebook Icon" width="120" height="120" class="logo">
+										<img src="images/facebook-logo-3-1.png" alt="Facebook Icon" width="100" height="100" class="logo">
 									</a>
 
 
