@@ -150,7 +150,7 @@
 				border-radius: 2px;
 			}
 
-			/* Match the hero tagline typography to the About introduction. */
+			/* Match the About introduction typography and animate the hero tagline after the name. */
 			#banner .banner-tagline {
 				font-family: inherit;
 				font-size: 1.125rem;
@@ -159,6 +159,22 @@
 				letter-spacing: normal;
 				max-width: 1100px;
 				text-transform: none !important;
+				opacity: 1;
+				transform: translateY(0);
+				transition: opacity 1s ease, transform 1s ease;
+				transition-delay: 0.5s;
+			}
+			body.is-preload #banner .banner-tagline {
+				opacity: 0;
+				transform: translateY(0.5em);
+			}
+			@media (prefers-reduced-motion: reduce) {
+				#banner .banner-tagline {
+					transition: none;
+					transition-delay: 0s;
+					transform: none;
+					opacity: 1;
+				}
 			}
 			#banner .banner-name-accent {
 				color: #fff;
@@ -591,7 +607,7 @@
 			}
 			#experience .experience-company {
 				margin: 0 0 0.75rem;
-				color: #c7bce0;
+				color: var(--accent-pink);
 				font-size: 0.95rem;
 				font-weight: 600;
 				letter-spacing: 0.015em;
@@ -946,9 +962,9 @@
 						const isOpen = this.classList.toggle('open');
 						document.getElementById('bio-full-text').classList.toggle('open', isOpen);
 						this.setAttribute('aria-expanded', String(isOpen));
-						this.querySelector('.label').textContent = isOpen ? 'Hide my full story' : 'About me';
+						this.querySelector('.label').textContent = isOpen ? 'Hide my full story' : 'More about me';
 									">
-										<span class="label">About me</span>
+										<span class="label">More about me</span>
 										<span class="arrow">&#9662;</span>
 									</button>
 
@@ -1471,8 +1487,8 @@
 							<p class="experience-company">Sunlife Philippines</p>
 							<ul class="experience-list">
 								<li>Educated clients on financial literacy, insurance, and investment instruments (stocks, bonds, mutual funds) to empower informed decision-making.</li>
-								<li>Assessed individual risk tolerance and built personalized financial and risk-management plans aligned with long-term goals.</li>
-								<li>Strengthened presentation, active listening, and relationship-building skills by translating complex financial concepts into clear, actionable advice.</li>
+								<li>Assessed individual risk tolerance and built personalized financial and risk management plans aligned with long-term goals.</li>
+								<li>Strengthened presentation, active listening, and relationship building skills by translating complex financial concepts into clear, actionable advice.</li>
 							</ul>
 						</div>
 					</article>
@@ -1482,7 +1498,7 @@
 							<img src="images/Empire Navigation inc.png" alt="" loading="lazy" decoding="async">
 						</div>
 						<div class="experience-details">
-							<h3 class="experience-role">Seafarer/Merchant Marine</h3>
+							<h3 class="experience-role">Seafarer/Merchant Mariner</h3>
 							<p class="experience-company">Empire Navigation</p>
 							<ul class="experience-list">
 								<li>Maintained safe navigation watches and managed volatile cargo operations aboard 30,000 GRT oil-chemical tankers, building calm execution and operational discipline in safety-critical environments.</li>
