@@ -868,12 +868,35 @@
 				margin-right: 30px;
 			}
 
+			/* Keep the icon-source credit discreet beside the copyright and template credit. */
+			#footer .copyright li.icon-attribution {
+				font-size: 0.72em;
+			}
+
 
 			/* Keep the biography toggle visibly focused for keyboard navigation. */
 			.bio-toggle:focus-visible {
 				outline: 3px solid #fff;
 				outline-offset: 4px;
 			}
+
+
+            /* Smooth in-page navigation with breathing room below the fixed header. */
+            html {
+                scroll-behavior: smooth;
+            }
+            #banner,
+            #projects,
+            #certificates,
+            #footer {
+                scroll-margin-top: 5rem;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                html {
+                    scroll-behavior: auto;
+                }
+            }
+
 </style>
 	</head>
 
@@ -887,7 +910,7 @@
 
 				<!-- Header -->
 					<header id="header" class="alt">
-						<h1><a href="index.html">GINO </a></h1>
+						<h1><a href="#banner" aria-label="Back to top">GINO </a></h1>
 						<nav>
 
 							
@@ -908,7 +931,7 @@
 							<h2>Menu</h2>
 
 							<ul class="links">
-								<li><a href="index.html">Home</a></li>
+								<li><a href="#banner">Home</a></li>
 								<li><a href="#projects">Projects</a></li>
 								<li><a href="#footer">Contact</a></li>
 
@@ -1227,24 +1250,29 @@
 											<a href="https://sts-project-zeta.vercel.app/login" 
 											target="_blank" class="image" rel="noopener noreferrer"> <img src="images/STS-ReactJS-Group-Project.png" alt="Student Life Manager web application interface" loading="lazy" decoding="async"></a>
 											<h3 class="major"> Student Life Manager website </h3>
+											
+											
+											
 											<p>
-												<b> Assisted in the development of this all-in-one website/companion for college students </b>
-												<br />
-												<b> (Full stack web application) </b>
+												<b> Team Development &amp; Quality Assurance: </b>
+												Contributed suggestions during development, tested website functionality and user flows, identified bugs, and implemented minor fixes to improve the overall user experience.
+
 												<br /><br />
 
-													Task manager, budget tracker, schedule planner and an anonymous forum where
-													students can ask questions and share their experiences. 
-													This project was
-													built for college students who are tired of juggling multiple apps to keep their student life together. 
-													
-													<br /><br />
-													<b> Tech used: React, Next.js, Supabase. </b> 
-													<br />
-													Team project, 6 members.
-												<br />
+												<b> UI/UX &amp; Responsive Design: </b>
+												Worked on adapting the website's layouts for mobile devices, improving responsiveness and consistency across different screen sizes.
 
+												<br /><br />
+
+												<b> Project Stack: React, Next.js, TypeScript, Supabase. </b>
+												<br />
+												Six-member team project.
+												<br />
+												Deployed via Vercel.
 											</p>
+																						
+													
+											
 											<a href="https://sts-project-zeta.vercel.app/login" 
 											target="_blank" class="button primary" rel="noopener noreferrer"> VIEW PROJECT </a>
 										</article>
@@ -1654,21 +1682,14 @@
 
 
 
-							<div class="logo">
-
-<!-- 
-								<a href="https://www.flaticon.com/free-icons/data" title="data icons">Data icons created by Freepik - Flaticon</a>
-								<br />
-								<a href="https://www.flaticon.com/free-icons/analysis" target="_blank" title="analysis icons" rel="noopener noreferrer">Analysis icons created by Freepik - Flaticon</a>
-								<br />
-								<a href="https://www.flaticon.com/free-icons/graphic" target="_blank" title="graphic icons" rel="noopener noreferrer">Graphic icons created by Freepik - Flaticon</a>
--->							
-							
-							</div>
-
-
 							<ul class="copyright">
-								<li>&copy; 2026 Gino Freud D. Hobayan. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+								<li>&copy; 2026 Gino Freud D. Hobayan. All rights reserved.</li>
+								<li>Design: <a href="http://html5up.net">HTML5 UP</a></li>
+								<li class="icon-attribution">
+									<a href="https://www.flaticon.com/free-icons/data" target="_blank" title="Data icons" rel="noopener noreferrer">Data icons</a>,
+									<a href="https://www.flaticon.com/free-icons/analysis" target="_blank" title="Analysis icons" rel="noopener noreferrer">analysis icons</a>, and
+									<a href="https://www.flaticon.com/free-icons/graphic" target="_blank" title="Graphic icons" rel="noopener noreferrer">graphic icons</a> by Freepik via Flaticon.
+								</li>
 							</ul>
 						</div>
 					</section>
@@ -1682,6 +1703,64 @@
 			<script src="assets/js/breakpoints.min.js"></script>
 			<script src="assets/js/util.js"></script>
 			<script src="assets/js/main.js"></script>
+
+
+        <script>
+        (function () {
+            'use strict';
+
+            const header = document.getElementById('header');
+            const navigationLinks = document.querySelectorAll(
+                '#header nav a[href^="#"], #header h1 a[href="#banner"], ' +
+                '#menu a[href^="#"]'
+            );
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+            function removeUrlFragment() {
+                if (window.location.hash) {
+                    const cleanUrl = window.location.pathname + window.location.search;
+                    window.history.replaceState(window.history.state, '', cleanUrl);
+                }
+            }
+
+            function scrollToTarget(target) {
+                const headerHeight = header ? header.getBoundingClientRect().height : 0;
+                const targetTop = target.getBoundingClientRect().top + window.pageYOffset;
+                const destination = Math.max(0, targetTop - headerHeight - 16);
+
+                window.scrollTo({
+                    top: destination,
+                    behavior: reduceMotion.matches ? 'auto' : 'smooth'
+                });
+
+                // Remove the fragment without creating a new history entry.
+                removeUrlFragment();
+            }
+
+            navigationLinks.forEach(function (link) {
+                link.addEventListener('click', function (event) {
+                    const href = link.getAttribute('href');
+                    if (!href || href.charAt(0) !== '#') return;
+
+                    const target = document.getElementById(href.slice(1));
+                    if (!target) return;
+
+                    event.preventDefault();
+
+                    // Close the mobile slide-out menu using the template's own close control.
+                    if (link.closest('#menu')) {
+                        const closeControl = document.querySelector('#menu .close');
+                        if (closeControl) closeControl.click();
+                    }
+
+                    // Allow the menu's close transition to begin before scrolling underneath it.
+                    window.requestAnimationFrame(function () {
+                        scrollToTarget(target);
+                    });
+                });
+            });
+        }());
+        </script>
 
 	</body>
 </html>
