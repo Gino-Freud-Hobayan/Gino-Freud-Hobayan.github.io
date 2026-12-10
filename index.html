@@ -915,6 +915,69 @@
                 }
             }
 
+
+            /* Mobile navigation: replace crowded inline links with the template's slide-out menu. */
+            #header .mobile-menu-toggle {
+                display: none;
+            }
+            #header .mobile-menu-toggle .hamburger-icon,
+            #header .mobile-menu-toggle .hamburger-icon::before,
+            #header .mobile-menu-toggle .hamburger-icon::after {
+                display: block;
+                position: absolute;
+                width: 21px;
+                height: 2px;
+                border-radius: 2px;
+                background: var(--accent-pink);
+                content: "";
+            }
+            #header .mobile-menu-toggle .hamburger-icon {
+                position: relative;
+            }
+            #header .mobile-menu-toggle .hamburger-icon::before {
+                top: -7px;
+                left: 0;
+            }
+            #header .mobile-menu-toggle .hamburger-icon::after {
+                top: 7px;
+                left: 0;
+            }
+            @media screen and (max-width: 736px) {
+                #header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1rem;
+                }
+                #header nav {
+                    display: none !important;
+                }
+                #header .mobile-menu-toggle {
+                    display: inline-flex !important;
+                    flex: 0 0 42px;
+                    align-items: center;
+                    justify-content: center;
+                    width: 42px;
+                    height: 42px;
+                    margin-left: auto;
+                    border: 2px solid #000;
+                    border-radius: 10px;
+                    background: var(--accent-ink);
+                    box-shadow: 3px 3px 0 #000;
+                    text-decoration: none;
+                }
+                #header .mobile-menu-toggle:hover,
+                #header .mobile-menu-toggle:focus-visible {
+                    border-color: var(--accent-pink);
+                    outline: none;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                #header .mobile-menu-toggle {
+                    transition: none;
+                }
+            }
+
 </style>
 	</head>
 
@@ -942,6 +1005,9 @@
 
 							
 						</nav>
+						<a href="#menu" class="mobile-menu-toggle" aria-label="Open navigation menu">
+							<span class="hamburger-icon" aria-hidden="true"></span>
+						</a>
 					</header>
 
 				<!-- Menu -->
@@ -955,6 +1021,7 @@
 								<li><a href="#projects">Projects</a></li>
 								<li><a href="#experience">Experience</a></li>
 								<li><a href="#education">Education</a></li>
+								<li><a href="#certificates">Certificates</a></li>
 								<li><a href="#footer">Contact</a></li>
 
 								
