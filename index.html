@@ -55,7 +55,8 @@
 			#projects {
 				background: var(--accent-ink) !important;
 			}
-			#experience {
+			#experience,
+			#education {
 				background: var(--accent-ink) !important;
 			}
 			#certificates {
@@ -213,8 +214,8 @@
 			#certificates:before, #certificates:after {
 				background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0,100 100,0 100,100' style='fill:%231a1033%3B' /%3E%3C/svg%3E") !important;
 			}
-			#one:before, #two:before, [id="top-skills-and-tools"]:before, #projects:before, #experience:before, #certificates:before,
-			#one:after, #two:after, [id="top-skills-and-tools"]:after, #projects:after, #experience:after, #certificates:after {
+			#one:before, #two:before, [id="top-skills-and-tools"]:before, #projects:before, #experience:before, #education:before, #certificates:before,
+			#one:after, #two:after, [id="top-skills-and-tools"]:after, #projects:after, #experience:after, #education:after, #certificates:after {
 				box-shadow: inset 0 -1px 0 0 #1a1033, 0 1px 0 0 #1a1033 !important;
 			}
 
@@ -550,11 +551,13 @@
 			}
 
 			/* Professional, text-first experience timeline. Scoped to this section only. */
-			#experience .experience-timeline {
+			#experience .experience-timeline,
+			#education .experience-timeline {
 				max-width: 960px;
 				margin: 2rem 0 0;
 			}
-			#experience .experience-entry {
+			#experience .experience-entry,
+			#education .experience-entry {
 				display: grid;
 				grid-template-columns: 60px minmax(0, 1fr);
 				align-items: start;
@@ -570,14 +573,17 @@
 				transform: none;
 				transition: none;
 			}
-			#experience .experience-entry:first-child {
+			#experience .experience-entry:first-child,
+			#education .experience-entry:first-child {
 				padding-top: 0;
 			}
-			#experience .experience-entry:last-child {
+			#experience .experience-entry:last-child,
+			#education .experience-entry:last-child {
 				padding-bottom: 0;
 				border-bottom: 0;
 			}
-			#experience .experience-logo {
+			#experience .experience-logo,
+			#education .experience-logo {
 				width: 56px;
 				height: 56px;
 				display: flex;
@@ -589,7 +595,8 @@
 				border-radius: 10px;
 				box-sizing: border-box;
 			}
-			#experience .experience-logo img {
+			#experience .experience-logo img,
+			#education .experience-logo img {
 				display: block;
 				max-width: 100%;
 				max-height: 100%;
@@ -597,7 +604,8 @@
 				height: auto;
 				object-fit: contain;
 			}
-			#experience .experience-role {
+			#experience .experience-role,
+			#education .experience-role {
 				margin: 0 0 0.2rem;
 				color: #fff;
 				font-family: 'Inclusive Sans', sans-serif;
@@ -605,46 +613,55 @@
 				font-weight: 700;
 				line-height: 1.35;
 			}
-			#experience .experience-company {
+			#experience .experience-company,
+			#education .experience-company {
 				margin: 0 0 0.75rem;
 				color: var(--accent-pink);
 				font-size: 0.95rem;
 				font-weight: 600;
 				letter-spacing: 0.015em;
 			}
-			#experience .experience-list {
+			#experience .experience-list,
+			#education .experience-list {
 				margin: 0;
 				padding-left: 1.25rem;
 				list-style: disc;
 			}
-			#experience .experience-list li {
+			#experience .experience-list li,
+			#education .experience-list li {
 				margin: 0.35rem 0;
 				padding-left: 0.15rem;
 				color: #e8e4f5;
 				line-height: 1.6;
 			}
 			@media screen and (max-width: 600px) {
-				#experience .experience-timeline {
+				#experience .experience-timeline,
+			#education .experience-timeline {
 					margin-top: 1.5rem;
 				}
-				#experience .experience-entry {
+				#experience .experience-entry,
+			#education .experience-entry {
 					grid-template-columns: 46px minmax(0, 1fr);
 					column-gap: 0.9rem;
 					padding: 1.25rem 0;
 				}
-				#experience .experience-logo {
+				#experience .experience-logo,
+			#education .experience-logo {
 					width: 44px;
 					height: 44px;
 					padding: 4px;
 					border-radius: 8px;
 				}
-				#experience .experience-role {
+				#experience .experience-role,
+			#education .experience-role {
 					font-size: 1.05rem;
 				}
-				#experience .experience-company {
+				#experience .experience-company,
+			#education .experience-company {
 					font-size: 0.88rem;
 				}
-				#experience .experience-list li {
+				#experience .experience-list li,
+			#education .experience-list li {
 					font-size: 0.92rem;
 				}
 			}
@@ -887,6 +904,7 @@
             }
             #banner,
             #projects,
+            #education,
             #certificates,
             #footer {
                 scroll-margin-top: 5rem;
@@ -916,6 +934,8 @@
 							
 							
 							<a href="#projects">Projects</a>
+							<a href="#experience">Experience</a>
+							<a href="#education">Education</a>
 							<a href="#certificates">Certificates</a>
 							<a href="#footer">Contact</a>
 
@@ -933,6 +953,8 @@
 							<ul class="links">
 								<li><a href="#banner">Home</a></li>
 								<li><a href="#projects">Projects</a></li>
+								<li><a href="#experience">Experience</a></li>
+								<li><a href="#education">Education</a></li>
 								<li><a href="#footer">Contact</a></li>
 
 								
@@ -1536,6 +1558,34 @@
 								<li>Maintained safe navigation watches and managed volatile cargo operations aboard 30,000 GRT oil-chemical tankers, building calm execution and operational discipline in safety-critical environments.</li>
 								<li>Enforced strict international safety and environmental protocols (SOLAS, MARPOL), and hazardous gas monitoring where accuracy was mission critical.</li>
 								<li>Collaborated seamlessly with multicultural crews and international port authorities across worldwide routes.</li>
+							</ul>
+						</div>
+					</article>
+				</div>
+			</div>
+		</section>
+
+
+
+<!-- EDUCATION -->
+
+		<section id="education" class="wrapper alt style1">
+			<div class="inner">
+				<h2 class="major">Education:</h2>
+
+				<div class="experience-timeline">
+					<article class="experience-entry">
+						<div class="experience-logo" aria-hidden="true">
+							<img src="images/ciit-logo.png" alt="" loading="lazy" decoding="async">
+						</div>
+						<div class="experience-details">
+							<h3 class="experience-role">Bachelor of Science in Computer Science</h3>
+							<p class="experience-company">CIIT · College of Innovation and Integrated Technology | Present</p>
+							<ul class="experience-list">
+								<li>Dean's Lister across all three terms of first year.</li>
+								<li>Building a strong foundation in computer science through programming, mathematics, and computational thinking.</li>
+								<li>Coursework includes Calculus, Linear Algebra, Discrete Mathematics, Probability and Statistics, and C++ programming.</li>
+								<li>Exploring the intersection of engineering and creativity through software development, game programming, and 3D creation.</li>
 							</ul>
 						</div>
 					</article>
