@@ -885,6 +885,67 @@
 				margin-right: 30px;
 			}
 
+			/* Contact section: use the comic greeting as the section heading. */
+			#footer .contact-copy {
+				/* Keep the greeting and invitation stacked as one full-width block. */
+				display: block;
+				flex: 0 0 100%;
+				width: 100%;
+				min-width: 0;
+			}
+			#footer .contact-greeting {
+				/* Main Contact heading: larger, compact, and aligned with the existing comic style. */
+				display: table;
+				float: none;
+				clear: both;
+				width: auto;
+				max-width: calc(100% - 20px);
+				margin: 0 0 1.1em !important;
+				padding: 0.42em 1em 0.38em;
+				font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+				letter-spacing: 0.035em;
+				box-shadow: 4px 4px 0 var(--accent-purple), 7px 7px 0 #05020b;
+				transform: rotate(-0.5deg);
+			}
+			/* This heading is a comic-style title card, not a speech bubble. */
+			#footer .contact-greeting::before,
+			#footer .contact-greeting::after {
+				display: none !important;
+			}
+			#footer .contact-intro {
+				max-width: 760px;
+				margin: 0 0 1.5em;
+				color: #e8e4f5;
+				font-size: 1.05rem;
+				line-height: 1.7;
+			}
+			#footer .contact-social-links {
+				display: flex;
+				flex: 0 0 100%;
+				width: 100%;
+				align-items: center;
+				flex-wrap: wrap;
+				gap: 1.25rem;
+				margin: 0;
+			}
+			#footer .contact-social-links a {
+				display: inline-flex;
+				align-items: center;
+				border-bottom: 0 !important;
+			}
+			#footer .contact-social-links img.social-logo {
+				margin-right: 0;
+			}
+			@media screen and (max-width: 600px) {
+				#footer .contact-social-links {
+					gap: 1rem;
+				}
+				#footer .contact-social-links img.social-logo {
+					width: 76px;
+					height: 76px;
+				}
+			}
+
 			/* Keep the icon-source credit discreet beside the copyright and template credit. */
 			#footer .copyright li.icon-attribution {
 				font-size: 0.72em;
@@ -1855,43 +1916,35 @@
 				<!-- Footer -->
 					<section id="footer">
 						<div class="inner">
-							<h2 class="major">Contact</h2>
+							<div class="contact-copy">
+								<h2 class="gino-greeting contact-greeting"><span>Let's talk!</span></h2>
 
-							<p>
+								<p class="contact-intro">
+									Have any questions or ideas? Feel free to connect with me through any of the platforms below.
+									<br> I do my best to respond to genuine inquiries.
+								</p>
+							</div>
 
+							<div class="contact-social-links" role="group" aria-label="Social and portfolio links">
+								<a href="https://www.linkedin.com/in/ginofreudhobayan/" target="_blank" rel="noopener noreferrer" aria-label="Connect with me on LinkedIn">
+									<img src="images/LinkedIn_icon_circle.svg.png" alt="LinkedIn" width="100" height="100" class="social-logo">
+								</a>
 
-									
+								<a href="https://github.com/Gino-Freud-Hobayan/" target="_blank" rel="noopener noreferrer" aria-label="Find me on GitHub">
+									<img src="images/GitHub-Mark.png" alt="GitHub" width="100" height="100" class="social-logo">
+								</a>
+
+								<a href="https://gino-freud-hobayan.itch.io/" target="_blank" rel="noopener noreferrer" aria-label="Find my games on itch.io">
+									<img src="images/app-icon.png" alt="itch.io" width="100" height="100" class="social-logo">
+								</a>
+
+								<!--  
+								<a href="https://www.facebook.com/gino.hobayan" target="_blank" rel="noopener noreferrer" aria-label="Connect with me on Facebook">
+									<img src="images/facebook-logo-3-1.png" alt="Facebook" width="100" height="100" class="social-logo">
+								</a>
+								-->
 								
-
-									
-									<a href="https://www.linkedin.com/in/ginofreudhobayan/" target="_blank" rel="noopener noreferrer">
-										<img src="images/LinkedIn_icon_circle.svg.png" alt="LinkedIn Icon" width="100" height="100" class="social-logo">
-									</a>
-								
-
-
-									<a href="https://github.com/Gino-Freud-Hobayan/" target="_blank" rel="noopener noreferrer">
-										<img src="images/GitHub-Mark.png" alt="GitHub Icon" width="100" height="100" class="social-logo">
-									</a>
-
-
-									<a href="https://gino-freud-hobayan.itch.io/" target="_blank" rel="noopener noreferrer">
-										<img src="images/app-icon.png" alt="itch.io" width="100" height="100" class="social-logo">
-									</a>									
-									
-
-								
-									<a href="https://www.facebook.com/gino.hobayan" target="_blank" rel="noopener noreferrer">
-										<img src="images/facebook-logo-3-1.png" alt="Facebook Icon" width="100" height="100" class="social-logo">
-									</a>
-
-
-								
-									
-		
-							</p>
-
-
+							</div>
 
 
 							<ul class="copyright">
