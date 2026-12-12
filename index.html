@@ -284,29 +284,39 @@
 				background: var(--accent-purple);
 				color: #fff;
 				padding: 6px 14px;
-				border-radius: 8px;
+				border-radius: 4px;
 				display: inline-block;
 				font-size: 15px;
 			}
 
-			/* Project/certificate/experience cards: thin black border and small black shadow, matching the buttons */
+			/* Project and certificate cards: crisp black outlines with stronger comic-book offset shadows */
 			.features article {
 				border: 3px solid #000;
-				border-radius: 14px;
+				border-radius: 4px;
 				padding: 20px;
 				background: rgba(255,255,255,0.03);
-				box-shadow: 5px 5px 0px #000;
+				box-shadow: 7px 7px 0px #000;
 				transition: transform 0.15s ease, box-shadow 0.15s ease;
 			}
 			.features article:hover {
 				transform: translate(-2px, -2px);
-				box-shadow: 7px 7px 0px #000;
+				box-shadow: 9px 9px 0px #000;
 			}
 			.features article .image {
+				/* Full-bleed card image: line its frame up with the card's outer border, not beyond it. */
+				margin: -23px -23px 20px;
+				width: calc(100% + 46px);
+				max-width: none;
+				box-sizing: border-box;
 				border: 3px solid #000;
-				border-radius: 10px;
+				border-radius: 4px;
 				overflow: hidden;
 				display: block;
+			}
+			.features article .image img {
+				display: block;
+				width: 100%;
+				border-radius: 0;
 			}
 			/* Banner logo frame */
 			#banner .logo img {
@@ -873,16 +883,16 @@
 										box-shadow: 5px 5px 0px #000;
 									}
 
-			/* Featured project panel */
+			/* Featured project panel: slightly deeper hard-edged comic-book shadow */
 #two .inner {
 									background: var(--accent-ink);
 									border: 4px solid #000;
-									border-radius: 20px;
-									box-shadow: 10px 10px 0px #000;
+									border-radius: 6px;
+									box-shadow: 12px 12px 0px #000;
 									padding: 40px;
 								}
 								#two .image {
-									border-radius: 16px;
+									border-radius: 4px;
 									overflow: hidden;
 									width: 100%;
 									max-width: 600px;
@@ -891,7 +901,7 @@
 									box-shadow: 6px 6px 0px #000;
 								}
 								#two .image img {
-									border-radius: 12px;
+									border-radius: 0;
 									width: 100%;
 									height: 100%;
 									object-fit: contain;
@@ -904,7 +914,7 @@
 									background: var(--accent-purple);
 									color: #fff;
 									padding: 6px 16px;
-									border-radius: 8px;
+									border-radius: 4px;
 									display: inline-block;
 								}
 								#two .content h2.major:after {
@@ -1324,7 +1334,7 @@
 									<h2 class="major">About me</h2>
 									<p class="gino-greeting"><span>Hi there! I'm Gino!</span></p>
 									<p class="intro-copy">
-										I'm a tech professional working across data analysis, software development, and game development.
+										I'm a tech professional working across data analytics, software, and game development.
 										I've built projects ranging from large scale SQL analytics to published indie titles and game jam entries, and I'm currently
 										exploring where these skills can take me next.
 									</p>
@@ -1469,6 +1479,18 @@
                                                  loading="lazy" decoding="async">
                                             <span class="tech-tool-label">Microsoft SQL Server</span>
                                         </div>
+
+
+										<div class="tech-tool-item">
+                                            <img src="images/tech-svg-icons/MS-powerbi.svg"
+                                                 alt="Tableau" title="Microsoft Power BI"
+                                                 width="88" height="88"
+                                                 loading="lazy" decoding="async">
+                                            <span class="tech-tool-label">Microsoft Power BI</span>
+                                        </div>
+
+
+
                                         <div class="tech-tool-item">
                                             <img src="images/tech-svg-icons/tableau-icon.svg"
                                                  alt="Tableau" title="Tableau"
@@ -1476,6 +1498,11 @@
                                                  loading="lazy" decoding="async">
                                             <span class="tech-tool-label">Tableau</span>
                                         </div>
+
+
+
+
+
                                     </div>
 									</div>
 								</section>
@@ -2030,8 +2057,8 @@
 								<h2 class="gino-greeting contact-greeting"><span>Let's talk!</span></h2>
 
 								<p class="contact-intro">
-									Have any questions or ideas? Feel free to connect with me through any of the platforms below.
-									<br> I do my best to respond to genuine inquiries.
+									Have any questions or ideas? 
+									<br> Feel free to reach out, I'll do my best to get back to you.
 								</p>
 							</div>
 
