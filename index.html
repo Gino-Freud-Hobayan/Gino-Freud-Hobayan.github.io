@@ -435,24 +435,50 @@
 			.tech-tools-grid {
 				display: grid;
 				grid-template-columns: repeat(5, minmax(0, 1fr));
-				gap: 0.7rem 1.25rem;
-				align-items: center;
+				gap: 1rem 1.25rem;
+				align-items: start;
 				width: 100%;
 				max-width: 980px;
-				margin: 0.45em 0 0.25em;
+				margin: 0.65em 0 0.25em;
 			}
 			.tech-tool-item {
 				display: flex;
+				flex-direction: column;
 				align-items: center;
-				justify-content: center;
+				justify-content: flex-start;
+				gap: 0.55rem;
 				min-width: 0;
-				min-height: 84px;
+				min-height: 112px;
+				padding: 4px 2px 6px;
+				text-align: center;
 			}
 			.tech-tool-item img {
 				display: block;
 				width: clamp(54px, 5.4vw, 74px);
 				height: clamp(54px, 5.4vw, 74px);
 				object-fit: contain;
+				transform: translateY(0) scale(1);
+				transform-origin: center;
+				transition: transform 180ms cubic-bezier(0.2, 0.75, 0.25, 1), filter 180ms ease;
+				will-change: transform;
+			}
+			.tech-tool-label {
+				display: block;
+				max-width: 100%;
+				color: #fff;
+				font-size: 0.78rem;
+				font-weight: 600;
+				line-height: 1.25;
+				letter-spacing: 0.01em;
+				text-align: center;
+				text-wrap: balance;
+			}
+			@media (hover: hover) and (pointer: fine) {
+
+			.tech-tool-item:hover img {
+				transform: translateY(-3px) scale(1.16);
+			}
+
 			}
 			[id="top-skills-and-tools"] h2.major {
 				margin-bottom: 0.45em;
@@ -489,7 +515,7 @@
 					max-width: 760px;
 				}
 				.tech-tool-item {
-					min-height: 78px;
+					min-height: 108px;
 				}
 				.tech-tool-item img {
 					width: 64px;
@@ -523,11 +549,14 @@
 					margin-top: 0.4em;
 				}
 				.tech-tool-item {
-					min-height: 70px;
+					min-height: 104px;
 				}
 				.tech-tool-item img {
 					width: 60px;
 					height: 60px;
+				}
+				.tech-tool-label {
+					font-size: 0.76rem;
 				}
 				.project-dropdown-summary {
 					padding: 14px 15px;
@@ -959,10 +988,27 @@
 			#footer .contact-social-links a {
 				display: inline-flex;
 				align-items: center;
+				justify-content: center;
 				border-bottom: 0 !important;
+				transform: translateY(0) scale(1);
+				transform-origin: center;
+				transition: transform 180ms cubic-bezier(0.2, 0.75, 0.25, 1), filter 180ms ease;
+				will-change: transform;
 			}
 			#footer .contact-social-links img.social-logo {
+				display: block;
 				margin-right: 0;
+			}
+			@media (hover: hover) and (pointer: fine) {
+			#footer .contact-social-links a:hover {
+				transform: translateY(-4px) scale(1.16);
+			}
+			}
+			#footer .contact-social-links a:focus-visible {
+				transform: translateY(-3px) scale(1.12);
+				outline: 2px solid var(--accent-pink);
+				outline-offset: 5px;
+				border-radius: 12px;
 			}
 			@media screen and (max-width: 600px) {
 				#footer .contact-social-links {
@@ -979,6 +1025,20 @@
 				font-size: 0.72em;
 			}
 
+
+			@media (prefers-reduced-motion: reduce) {
+				.tech-tool-item img,
+				#footer .contact-social-links a {
+					transition: none;
+					will-change: auto;
+				}
+				.tech-tool-item:hover img,
+				#footer .contact-social-links a:hover,
+				#footer .contact-social-links a:focus-visible {
+					transform: none;
+					filter: none;
+				}
+			}
 
 			/* Keep the biography toggle visibly focused for keyboard navigation. */
 			.bio-toggle:focus-visible {
@@ -1159,6 +1219,19 @@
                 }
             }
 
+
+            /* Keep the More About Me button pink in every interaction state. */
+            #one .content .bio-toggle,
+            #one .content .bio-toggle:hover,
+            #one .content .bio-toggle:focus,
+            #one .content .bio-toggle:focus-visible,
+            #one .content .bio-toggle:active {
+                background: var(--accent-pink) !important;
+                background-color: var(--accent-pink) !important;
+                background-image: none !important;
+                color: var(--accent-ink) !important;
+            }
+
 </style>
 	</head>
 
@@ -1179,7 +1252,7 @@
 							
 							<a href="#projects">Projects</a>
 							<a href="#experience">Experience</a>
-							<a href="#education">Education</a>
+							
 							<a href="#certificates">Certificates</a>
 							<a href="#footer">Contact</a>
 
@@ -1352,48 +1425,56 @@
                                                  alt="Unity" title="Unity"
                                                  width="88" height="88"
                                                  loading="lazy" decoding="async">
+                                            <span class="tech-tool-label">Unity</span>
                                         </div>
                                         <div class="tech-tool-item">
                                             <img src="images/tech-svg-icons/c-sharp.svg"
                                                  alt="C sharp" title="C#"
                                                  width="88" height="88"
                                                  loading="lazy" decoding="async">
+                                            <span class="tech-tool-label">C#</span>
                                         </div>
                                         <div class="tech-tool-item">
                                             <img src="images/tech-svg-icons/blender.svg"
                                                  alt="Blender" title="Blender"
                                                  width="88" height="88"
                                                  loading="lazy" decoding="async">
+                                            <span class="tech-tool-label">Blender</span>
                                         </div>
                                         <div class="tech-tool-item">
                                             <img src="images/tech-svg-icons/cplusplus.svg"
                                                  alt="C plus plus" title="C++"
                                                  width="88" height="88"
                                                  loading="lazy" decoding="async">
+                                            <span class="tech-tool-label">C++</span>
                                         </div>
                                         <div class="tech-tool-item">
                                             <img src="images/tech-svg-icons/python.svg"
                                                  alt="Python" title="Python"
                                                  width="88" height="88"
                                                  loading="lazy" decoding="async">
+                                            <span class="tech-tool-label">Python</span>
                                         </div>
                                         <div class="tech-tool-item">
                                             <img src="images/tech-svg-icons/microsoft-excel.svg"
                                                  alt="Microsoft Excel" title="Microsoft Excel"
                                                  width="88" height="88"
                                                  loading="lazy" decoding="async">
+                                            <span class="tech-tool-label">Microsoft Excel</span>
                                         </div>
                                         <div class="tech-tool-item">
                                             <img src="images/tech-svg-icons/microsoft-sql-server.svg"
                                                  alt="Microsoft SQL Server" title="Microsoft SQL Server"
                                                  width="88" height="88"
                                                  loading="lazy" decoding="async">
+                                            <span class="tech-tool-label">Microsoft SQL Server</span>
                                         </div>
                                         <div class="tech-tool-item">
                                             <img src="images/tech-svg-icons/tableau-icon.svg"
                                                  alt="Tableau" title="Tableau"
                                                  width="88" height="88"
                                                  loading="lazy" decoding="async">
+                                            <span class="tech-tool-label">Tableau</span>
                                         </div>
                                     </div>
 									</div>
@@ -1887,7 +1968,7 @@
 		<li><strong>Excel &amp; Business Analytics:</strong> Built data preparation, analysis, and customer churn modeling workflows (3 courses).</li>
 		<li><strong>Python &amp; Data Engineering:</strong> Applied exploratory data analysis (EDA) in Python alongside foundational data engineering principles.</li>
 	</ul>
-										<a href="https://drive.google.com/drive/folders/1bm1W18TAGXojI2IHp__xf7eBKgKlVBRb?usp=sharing" 
+										<a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/350d5fd40cd198ea05c26fdb41f88dd7b030bb26" 
 										target="_blank" class="button primary" rel="noopener noreferrer"> VIEW CERTIFICATE </a>
 									</article>
 
@@ -2053,6 +2134,56 @@
                     });
                 });
             });
+
+            // Give both comic headings the same brief, one-time wave.
+            // Each plays twice with a pause between movements, then stays still.
+            function setupGreetingWave(selector, baseRotation) {
+                const greeting = document.querySelector(selector);
+                if (!greeting || !('IntersectionObserver' in window) || reduceMotion.matches) return;
+
+                let greetingPlayed = false;
+                const waveKeyframes = [
+                    { transform: `rotate(${baseRotation}deg) translateY(0)` },
+                    { transform: `rotate(${baseRotation - 3}deg) translateY(-3px)`, offset: 0.18 },
+                    { transform: `rotate(${baseRotation + 4}deg) translateY(-5px)`, offset: 0.38 },
+                    { transform: `rotate(${baseRotation - 1.5}deg) translateY(-2px)`, offset: 0.58 },
+                    { transform: `rotate(${baseRotation + 2.5}deg) translateY(-2px)`, offset: 0.78 },
+                    { transform: `rotate(${baseRotation}deg) translateY(0)` }
+                ];
+
+                const greetingObserver = new IntersectionObserver(function (entries) {
+                    if (greetingPlayed || !entries.some(function (entry) { return entry.isIntersecting; })) return;
+
+                    greetingPlayed = true;
+                    greetingObserver.disconnect();
+
+                    async function playGreeting() {
+                        const firstWave = greeting.animate(waveKeyframes, {
+                            duration: 800,
+                            easing: 'ease-in-out'
+                        });
+                        await firstWave.finished.catch(function () {});
+
+                        await new Promise(function (resolve) {
+                            window.setTimeout(resolve, 2000);
+                        });
+
+                        const secondWave = greeting.animate(waveKeyframes, {
+                            duration: 800,
+                            easing: 'ease-in-out'
+                        });
+                        await secondWave.finished.catch(function () {});
+                    }
+
+                    playGreeting();
+                }, { threshold: 0.35 });
+
+                greetingObserver.observe(greeting);
+            }
+
+            // Preserve each heading's original resting angle while using the same wave.
+            setupGreetingWave('#one .gino-greeting', -1);
+            setupGreetingWave('#footer .contact-greeting', -0.5);
         }());
         </script>
 
