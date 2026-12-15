@@ -55,7 +55,7 @@
 			#projects {
 				background: var(--accent-ink) !important;
 			}
-			#experience,
+			#background,
 			#education {
 				background: var(--accent-ink) !important;
 			}
@@ -210,12 +210,12 @@
 			#two:before, #two:after,
 			[id="top-skills-and-tools"]:before, [id="top-skills-and-tools"]:after,
 			#projects:before, #projects:after,
-			#experience:before, #experience:after,
+			#background:before, #background:after,
 			#certificates:before, #certificates:after {
 				background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpolygon points='0,100 100,0 100,100' style='fill:%231a1033%3B' /%3E%3C/svg%3E") !important;
 			}
 			#one:before, #two:before, [id="top-skills-and-tools"]:before, #projects:before, #experience:before, #education:before, #certificates:before,
-			#one:after, #two:after, [id="top-skills-and-tools"]:after, #projects:after, #experience:after, #education:after, #certificates:after {
+			#one:after, #two:after, [id="top-skills-and-tools"]:after, #projects:after, #background:after, #education:after, #certificates:after {
 				box-shadow: inset 0 -1px 0 0 #1a1033, 0 1px 0 0 #1a1033 !important;
 			}
 
@@ -584,7 +584,7 @@
 			}
 
 
-			/* Reveal project cards when their native <details> category opens. */
+			/* Staggered reveal applied by JavaScript each time a project category opens. */
 			@keyframes projectCardReveal {
 				from {
 					opacity: 0;
@@ -595,35 +595,29 @@
 					translate: 0 0;
 				}
 			}
-			#projects .project-dropdown[open] > .features > article {
+			#projects .project-card-enter {
 				animation: projectCardReveal 0.44s cubic-bezier(0.2, 0.75, 0.25, 1) both;
 			}
-			#projects .project-dropdown[open] > .features > article:nth-child(1) { animation-delay: 0.04s; }
-			#projects .project-dropdown[open] > .features > article:nth-child(2) { animation-delay: 0.09s; }
-			#projects .project-dropdown[open] > .features > article:nth-child(3) { animation-delay: 0.14s; }
-			#projects .project-dropdown[open] > .features > article:nth-child(4) { animation-delay: 0.19s; }
-			#projects .project-dropdown[open] > .features > article:nth-child(5) { animation-delay: 0.24s; }
-			#projects .project-dropdown[open] > .features > article:nth-child(6) { animation-delay: 0.29s; }
-			#projects .project-dropdown[open] > .features > article:nth-child(7) { animation-delay: 0.34s; }
-			#projects .project-dropdown[open] > .features > article:nth-child(8) { animation-delay: 0.39s; }
 
 			@media (prefers-reduced-motion: reduce) {
 				.project-dropdown-summary,
 				.project-dropdown-chevron {
 					transition: none;
 				}
-				#projects .project-dropdown[open] > .features > article {
+				#projects .project-card-enter {
 					animation: none;
 				}
 			}
 
 			/* Professional, text-first experience timeline. Scoped to this section only. */
-			#experience .experience-timeline,
+			#background .experience-timeline,
+			#background .experience-timeline,
 			#education .experience-timeline {
 				max-width: 960px;
 				margin: 2rem 0 0;
 			}
-			#experience .experience-entry,
+			#background .experience-entry,
+			#background .experience-entry,
 			#education .experience-entry {
 				display: grid;
 				grid-template-columns: 60px minmax(0, 1fr);
@@ -640,16 +634,19 @@
 				transform: none;
 				transition: none;
 			}
+			#background .experience-entry:first-child,
 			#experience .experience-entry:first-child,
 			#education .experience-entry:first-child {
 				padding-top: 0;
 			}
+			#background .experience-entry:last-child,
 			#experience .experience-entry:last-child,
 			#education .experience-entry:last-child {
 				padding-bottom: 0;
 				border-bottom: 0;
 			}
-			#experience .experience-logo,
+			#background .experience-logo,
+			#background .experience-logo,
 			#education .experience-logo {
 				width: 56px;
 				height: 56px;
@@ -662,6 +659,7 @@
 				border-radius: 10px;
 				box-sizing: border-box;
 			}
+			#background .experience-logo img,
 			#experience .experience-logo img,
 			#education .experience-logo img {
 				display: block;
@@ -671,7 +669,8 @@
 				height: auto;
 				object-fit: contain;
 			}
-			#experience .experience-role,
+			#background .experience-role,
+			#background .experience-role,
 			#education .experience-role {
 				margin: 0 0 0.2rem;
 				color: #fff;
@@ -680,7 +679,8 @@
 				font-weight: 700;
 				line-height: 1.35;
 			}
-			#experience .experience-company,
+			#background .experience-company,
+			#background .experience-company,
 			#education .experience-company {
 				margin: 0 0 0.75rem;
 				color: var(--accent-pink);
@@ -688,13 +688,15 @@
 				font-weight: 600;
 				letter-spacing: 0.015em;
 			}
+			#background .experience-list,
 			#experience .experience-list,
 			#education .experience-list {
 				margin: 0;
 				padding-left: 1.25rem;
 				list-style: disc;
 			}
-			#experience .experience-list li,
+			#background .experience-list li,
+			#background .experience-list li,
 			#education .experience-list li {
 				margin: 0.35rem 0;
 				padding-left: 0.15rem;
@@ -702,32 +704,38 @@
 				line-height: 1.6;
 			}
 			@media screen and (max-width: 600px) {
-				#experience .experience-timeline,
+				#background .experience-timeline,
+			#background .experience-timeline,
 			#education .experience-timeline {
 					margin-top: 1.5rem;
 				}
-				#experience .experience-entry,
+				#background .experience-entry,
+			#background .experience-entry,
 			#education .experience-entry {
 					grid-template-columns: 46px minmax(0, 1fr);
 					column-gap: 0.9rem;
 					padding: 1.25rem 0;
 				}
-				#experience .experience-logo,
+				#background .experience-logo,
+			#background .experience-logo,
 			#education .experience-logo {
 					width: 44px;
 					height: 44px;
 					padding: 4px;
 					border-radius: 8px;
 				}
-				#experience .experience-role,
+				#background .experience-role,
+			#background .experience-role,
 			#education .experience-role {
 					font-size: 1.05rem;
 				}
-				#experience .experience-company,
+				#background .experience-company,
+			#background .experience-company,
 			#education .experience-company {
 					font-size: 0.88rem;
 				}
-				#experience .experience-list li,
+				#background .experience-list li,
+			#background .experience-list li,
 			#education .experience-list li {
 					font-size: 0.92rem;
 				}
@@ -1164,8 +1172,7 @@
             }
             #banner,
             #projects,
-            #education,
-            #certificates,
+            #background,
             #footer {
                 scroll-margin-top: 5rem;
             }
@@ -1353,6 +1360,119 @@
                 background-image: none !important;
                 color: #fff !important;
             }
+
+			/* Background disclosure: a clean centered "See more" cue with a small animated arrow. */
+			#background .background-disclosure {
+				margin: 1.25rem 0 0;
+				border: 0;
+				background: transparent;
+			}
+			#background .background-disclosure-summary {
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				gap: 0.25rem;
+				min-height: 58px;
+				padding: 0.35rem 1rem;
+				list-style: none;
+				cursor: pointer;
+				outline: none;
+				color: #e8e4f5;
+				font-size: 0.78rem;
+				font-weight: 700;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				transition: color 0.2s ease;
+			}
+			#background .background-disclosure-summary::-webkit-details-marker { display: none; }
+			#background .background-disclosure-summary::marker { content: ""; }
+			#background .background-disclosure-summary::after {
+				content: "SEE MORE";
+				order: 1;
+			}
+			#background .background-disclosure-chevron {
+				order: 2;
+				display: block;
+				color: var(--accent-pink);
+				font-size: 1.25rem;
+				font-weight: 400;
+				line-height: 1;
+				transition: transform 0.25s ease, color 0.2s ease;
+			}
+			#background .background-disclosure-summary:hover,
+			#background .background-disclosure-summary:focus-visible {
+				color: var(--accent-pink);
+			}
+			#background .background-disclosure[open] .background-disclosure-summary::after {
+				content: "SEE LESS";
+			}
+			#background .background-disclosure[open] .background-disclosure-chevron {
+				transform: rotate(180deg);
+			}
+			#background .background-disclosure-summary:focus-visible {
+				outline: 2px solid var(--accent-pink);
+				outline-offset: 4px;
+				border-radius: 4px;
+			}
+			/* Certificate cards remain a two-column grid on desktop, matching the original layout. */
+			#background .background-subsection .features {
+				display: grid !important;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 2rem;
+				width: 100% !important;
+				margin: 0 !important;
+			}
+			#background .background-subsection .features > article {
+				width: auto !important;
+				min-width: 0;
+				margin: 0 !important;
+			}
+			@media screen and (max-width: 850px) {
+				#background .background-subsection .features {
+					grid-template-columns: minmax(0, 1fr);
+					gap: 1.5rem;
+				}
+			}
+			#background .background-disclosure-content {
+				padding-top: 0.5rem;
+				animation: backgroundReveal 0.35s ease both;
+			}
+			#background .background-subsection {
+				margin-top: 4.5rem;
+			}
+			/* Match Education and Certificates headings to the smaller project category headings. */
+			#background .background-subheading {
+				display: inline-block;
+				position: relative;
+				margin: 0 0 1.25rem;
+				padding-bottom: 14px;
+				border-bottom: solid 2px rgba(255, 255, 255, 0.125);
+				color: #fff;
+				font-family: 'Inclusive Sans', sans-serif;
+				font-size: 1.2em;
+				line-height: 1.35;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+			}
+			#background .background-subheading::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				bottom: -2px;
+				width: 60px;
+				height: 4px;
+				background: var(--accent-purple);
+				border-radius: 2px;
+			}
+@keyframes backgroundReveal {
+				from { opacity: 0; transform: translateY(10px); }
+				to { opacity: 1; transform: translateY(0); }
+			}
+			@media (prefers-reduced-motion: reduce) {
+				#background .background-disclosure-chevron { transition: none; }
+				#background .background-disclosure-content { animation: none; }
+			}
 </style>
 	</head>
 
@@ -1372,9 +1492,9 @@
 							
 							
 							<a href="#projects">Projects</a>
-							<a href="#experience">Experience</a>
+							<a href="#background">Background</a>
 							
-							<a href="#certificates">Certificates</a>
+							
 							<a href="#footer">Contact</a>
 
 
@@ -1394,9 +1514,8 @@
 							<ul class="links">
 								<li><a href="#banner">Home</a></li>
 								<li><a href="#projects">Projects</a></li>
-								<li><a href="#experience">Experience</a></li>
-								<li><a href="#education">Education</a></li>
-								<li><a href="#certificates">Certificates</a></li>
+								<li><a href="#background">Background</a></li>
+								<li></li>
 								<li><a href="#footer">Contact</a></li>
 
 								
@@ -1620,6 +1739,16 @@
 
 
                                         <div class="tech-tool-item">
+                                            <img src="images/tech-svg-icons/tableau-icon.svg"
+                                                 alt="Tableau" title="Tableau"
+                                                 width="88" height="88"
+                                                 loading="lazy" decoding="async">
+                                            <span class="tech-tool-label">Tableau</span>
+                                        </div>
+
+
+
+                                        <div class="tech-tool-item">
                                             <img src="images/tech-svg-icons/postgresql.svg"
                                                  alt="Tableau" title="postgre"
                                                  width="88" height="88"
@@ -1628,13 +1757,7 @@
                                         </div>										
 
 
-                                        <div class="tech-tool-item">
-                                            <img src="images/tech-svg-icons/tableau-icon.svg"
-                                                 alt="Tableau" title="Tableau"
-                                                 width="88" height="88"
-                                                 loading="lazy" decoding="async">
-                                            <span class="tech-tool-label">Tableau</span>
-                                        </div>
+
 
 
 
@@ -1999,14 +2122,13 @@
 
 
 
-<!-- EXPERIENCE -->
-
-		<section id="experience" class="wrapper alt style1">
+<!-- BACKGROUND: EXPERIENCE, EDUCATION & CERTIFICATES -->
+		<section id="background" class="wrapper alt style1">
 			<div class="inner">
-				<h2 class="major">Experience:</h2>
+				<h2 class="major">Background:</h2>
 
-				<div class="experience-timeline">
-					<article class="experience-entry">
+				<div class="experience-timeline background-visible-experience">
+<article class="experience-entry">
 						<div class="experience-logo" aria-hidden="true">
 							<img src="images/Thriday_logo.png" alt="" loading="lazy" decoding="async">
 						</div>
@@ -2020,7 +2142,7 @@
 						</div>
 					</article>
 
-					<article class="experience-entry">
+<article class="experience-entry">
 						<div class="experience-logo" aria-hidden="true">
 							<img src="images/TSF_logo3.png" alt="" loading="lazy" decoding="async">
 						</div>
@@ -2033,8 +2155,15 @@
 							</ul>
 						</div>
 					</article>
+				</div>
 
-					<article class="experience-entry">
+				<details class="background-disclosure">
+					<summary class="background-disclosure-summary" aria-label="See more background information">
+						<span class="background-disclosure-chevron" aria-hidden="true">⌄</span>
+					</summary>
+					<div class="background-disclosure-content">
+						<div class="experience-timeline background-extra-experience">
+<article class="experience-entry">
 						<div class="experience-logo" aria-hidden="true">
 							<img src="images/sunlife_logo2.png" alt="" loading="lazy" decoding="async">
 						</div>
@@ -2049,7 +2178,7 @@
 						</div>
 					</article>
 
-					<article class="experience-entry">
+<article class="experience-entry">
 						<div class="experience-logo" aria-hidden="true">
 							<img src="images/Empire Navigation inc.png" alt="" loading="lazy" decoding="async">
 						</div>
@@ -2063,20 +2192,12 @@
 							</ul>
 						</div>
 					</article>
-				</div>
-			</div>
-		</section>
+						</div>
 
-
-
-<!-- EDUCATION -->
-
-		<section id="education" class="wrapper alt style1">
-			<div class="inner">
-				<h2 class="major">Education:</h2>
-
-				<div class="experience-timeline">
-					<article class="experience-entry">
+						<section class="background-subsection" aria-labelledby="background-education-heading">
+							<h3 class="background-subheading" id="background-education-heading">Education:</h3>
+							<div class="experience-timeline">
+<article class="experience-entry">
 						<div class="experience-logo" aria-hidden="true">
 							<img src="images/ciit-logo.png" alt="" loading="lazy" decoding="async">
 						</div>
@@ -2090,20 +2211,12 @@
 							</ul>
 						</div>
 					</article>
-				</div>
-			</div>
-		</section>
+							</div>
+						</section>
 
-
-<!-- CERTIFICATES -->
-
-									<section id="certificates" class="wrapper alt style1">
-									<div class="inner">
-										<h2 class="major">Certificates:</h2>
-
-
-
-								<section class="features">
+						<section class="background-subsection" aria-labelledby="background-certificates-heading">
+							<h3 class="background-subheading" id="background-certificates-heading">Certificates:</h3>
+<section class="features">
 
 
 									
@@ -2176,26 +2289,17 @@
 
 									
 								</section>
-
-										
+						</section>
+					</div>
+				</details>
 			</div>
-							</section>
-
-				
+		</section>
 
 
 
-
-			</section>
-
-
-
-						
-
-
-
-						
-				<!-- Footer -->
+		
+		
+<!-- Footer -->
 					<section id="footer">
 						<div class="inner">
 							<div class="contact-copy">
@@ -2325,6 +2429,30 @@
                     // Allow the menu's close transition to begin before scrolling underneath it.
                     window.requestAnimationFrame(function () {
                         scrollToTarget(target);
+                    });
+                });
+            });
+
+            // Replay the staggered card reveal every time any project category opens.
+            document.querySelectorAll('#projects .project-dropdown').forEach(function (dropdown) {
+                dropdown.addEventListener('toggle', function () {
+                    const cards = dropdown.querySelectorAll(':scope > .features > article');
+
+                    // Remove the previous animation so the next opening starts from the beginning.
+                    cards.forEach(function (card) {
+                        card.classList.remove('project-card-enter');
+                        card.style.animationDelay = '';
+                    });
+
+                    if (!dropdown.open || reduceMotion.matches) return;
+
+                    // Wait until the opened content is rendered, then reapply the animation.
+                    window.requestAnimationFrame(function () {
+                        cards.forEach(function (card, index) {
+                            card.style.animationDelay = (0.04 + Math.min(index, 7) * 0.05) + 's';
+                            void card.offsetWidth; // Force a fresh animation start.
+                            card.classList.add('project-card-enter');
+                        });
                     });
                 });
             });
