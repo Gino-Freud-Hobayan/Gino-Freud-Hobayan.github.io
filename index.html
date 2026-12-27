@@ -281,40 +281,53 @@
 				color: var(--accent-pink) !important;
 			}
 
-			/* "VIEW PROJECT" / "VIEW CERTIFICATE" buttons inside cards: pink, matching the Featured Project CTA */
-			.button.primary {
-				background: var(--accent-pink) !important;
-				border: 3px solid var(--color-outline) !important;
-				border-radius: 14px !important;
-				box-shadow: 4px 4px 0px var(--color-outline);
-				color: var(--accent-ink) !important;
-				transition: transform 0.15s ease, box-shadow 0.15s ease;
-			}
-			.button.primary:hover {
-				transform: translate(-2px, -2px);
-				box-shadow: 6px 6px 0px var(--color-outline);
-			}
-
-			/* Standalone CTA links: purple, sized to content instead of the template's full-width bar */
-			a.special {
+			/* Project and certificate actions: magenta text, with a restrained lift-and-scale hover. */
+			.features article a.button.primary,
+			#two a.special {
 				display: inline-block !important;
 				width: auto !important;
-				background: var(--accent-purple) !important;
-				border: 3px solid var(--color-outline) !important;
-				border-radius: 14px !important;
-				box-shadow: 4px 4px 0px var(--color-outline);
-				color: var(--color-text) !important;
-				padding: 12px 24px !important;
-				text-align: center;
-				transition: transform 0.15s ease, box-shadow 0.15s ease;
+				padding: 0.18em 0 !important;
+				margin-top: 0.25em;
+				background: transparent !important;
+				border: 0 !important;
+				border-radius: 0 !important;
+				box-shadow: none !important;
+				color: var(--accent-pink) !important;
+				font-size: 0.96em;
+				font-weight: 700;
+				letter-spacing: 0.045em;
+				text-decoration: none;
+				transform: translateY(0) scale(1);
+				transform-origin: left center;
+				transition: color 170ms ease, transform 190ms cubic-bezier(0.2, 0.75, 0.25, 1), text-shadow 170ms ease;
 			}
-			a.special:before,
-			a.special:after {
+			#two a.special {
+				font-size: 1.06em;
+				padding: 0.2em 0 !important;
+			}
+			.features article a.button.primary:before,
+			.features article a.button.primary:after,
+			#two a.special:before,
+			#two a.special:after {
 				display: none !important;
 			}
-			a.special:hover {
-				transform: translate(-2px, -2px);
-				box-shadow: 6px 6px 0px var(--color-outline);
+			.features article a.button.primary:hover,
+			#two a.special:hover {
+				color: var(--color-text) !important;
+				transform: translateY(-2px) scale(1.07);
+				text-shadow: 0 0 11px rgba(var(--color-secondary-rgb), 0.38);
+			}
+			.features article a.button.primary:focus-visible,
+			#two a.special:focus-visible {
+				outline: 2px solid var(--accent-pink);
+				outline-offset: 5px;
+				border-radius: 2px;
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.features article a.button.primary,
+				#two a.special { transition: none; }
+				.features article a.button.primary:hover,
+				#two a.special:hover { transform: none; }
 			}
 
 			/* Card titles get the same purple pill treatment as the Featured Project heading */
@@ -819,15 +832,15 @@
 										clip-path: polygon(0 0, 100% 50%, 0 100%);
 									}
 									.gino-greeting::before {
-										right: -20px;
-										width: 22px;
+										right: -23px;
+										width: 25px;
 										height: 24px;
 										background: var(--color-shadow);
 										z-index: 0;
 									}
 									.gino-greeting::after {
-										right: -16px;
-										width: 18px;
+										right: -18px;
+										width: 20px;
 										height: 16px;
 										background: var(--accent-pink);
 										z-index: 1;
@@ -847,14 +860,14 @@
 											clip-path: polygon(50% 0, 100% 100%, 0 100%);
 										}
 										.gino-greeting::before {
-											top: -22px;
-											width: 24px;
+											top: -24px;
+											width: 27px;
 											height: 22px;
 										}
 										.gino-greeting::after {
-											top: -16px;
+											top: -18px;
 											left: calc(22% + 4px);
-											width: 16px;
+											width: 19px;
 											height: 16px;
 										}
 									}
@@ -984,15 +997,47 @@
 								#two .content li {
 									color: var(--color-text-muted);
 								}
-								#two .special {
-									background: var(--accent-pink) !important;
-									color: var(--accent-ink) !important;
-									border: 3px solid var(--color-outline) !important;
-									box-shadow: 5px 5px 0px var(--color-outline) !important;
-								}
-								#two .special:hover {
-									box-shadow: 7px 7px 0px var(--color-outline) !important;
-								}
+
+            /* Featured Project CTA: use the same clean text-link treatment as project and certificate actions. */
+            #two .content a.special {
+                display: inline-block !important;
+                width: auto !important;
+                padding: 0.2em 0 !important;
+                background: transparent !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                color: var(--accent-pink) !important;
+                font-size: 1.06em !important;
+                font-weight: 700;
+                letter-spacing: 0.045em;
+                text-decoration: none;
+                transform: translateY(0) scale(1);
+                transform-origin: left center;
+                transition: color 170ms ease, transform 190ms cubic-bezier(0.2, 0.75, 0.25, 1), text-shadow 170ms ease;
+            }
+            #two .content a.special::before,
+            #two .content a.special::after {
+                display: none !important;
+                content: none !important;
+            }
+            #two .content a.special:hover {
+                background: transparent !important;
+                border: 0 !important;
+                box-shadow: none !important;
+                color: var(--color-text) !important;
+                transform: translateY(-2px) scale(1.07);
+                text-shadow: 0 0 11px rgba(var(--color-secondary-rgb), 0.38);
+            }
+            #two .content a.special:focus-visible {
+                outline: 2px solid var(--accent-pink);
+                outline-offset: 5px;
+                border-radius: 2px;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                #two .content a.special { transition: none; }
+                #two .content a.special:hover { transform: none; }
+            }
 
 			/* Footer social icons: keep spacing scoped to footer, not the banner logo. */
 			#footer img.social-logo {
@@ -1562,7 +1607,7 @@
 
 				<!-- Header -->
 					<header id="header" class="alt">
-						<h1><a href="#banner" aria-label="Back to top">GINO </a></h1>
+						<h1><a href="#banner" aria-label="Back to top">HOME</a></h1>
 						<nav>
 
 							
