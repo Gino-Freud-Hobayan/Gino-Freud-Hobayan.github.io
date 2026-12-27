@@ -53,6 +53,9 @@
     --color-text-muted: #e8e4f5;
     --color-text-soft: #d8d2e8;
 
+    /* TYPOGRAPHY: shared project and certificate title size */
+    --title-size: 1.15rem;
+
     /* COMIC-BOOK DETAILS */
     --color-outline: #000000;
     --color-shadow: #05020b;
@@ -330,15 +333,27 @@
 				#two a.special:hover { transform: none; }
 			}
 
-			/* Card titles get the same purple pill treatment as the Featured Project heading */
+			/* Project and certificate card titles: clean white headings with a small purple accent. */
 			.features article h3.major {
 				font-family: 'Inclusive Sans', sans-serif;
-				background: var(--accent-purple);
-				color: var(--color-text);
-				padding: 6px 14px;
-				border-radius: 4px;
+				position: relative;
 				display: inline-block;
-				font-size: 15px;
+				background: transparent;
+				color: var(--color-text);
+				padding: 0 0 12px;
+				margin-bottom: 0.9em;
+				border-radius: 0;
+				font-size: var(--title-size);
+			}
+			.features article h3.major::after {
+				content: "";
+				position: absolute;
+				left: 0;
+				bottom: 0;
+				width: 46px;
+				height: 3px;
+				background: var(--color-primary);
+				border-radius: 2px;
 			}
 
 			/* Project and certificate cards: crisp black outlines with stronger comic-book offset shadows */
@@ -969,30 +984,38 @@
 								#two .image.cp-cover {
 									aspect-ratio: 315 / 250;
 								}
-								#two .content h2.major {
-									font-family: 'Inclusive Sans', sans-serif;
-									background: var(--accent-purple);
-									color: var(--color-text);
-									padding: 6px 16px;
-									border-radius: 4px;
-									display: inline-block;
-								}
-								#two .content h2.major:after {
-									display: none;
-								}
-								#two .status-tag {
-									display: inline-block;
-									font-size: 11px;
-									font-weight: 600;
-									background: transparent;
-									border: 1.5px solid rgba(var(--color-text-rgb),0.35);
-									color: rgba(var(--color-text-rgb),0.75);
-									padding: 3px 9px;
-									border-radius: 20px;
-									letter-spacing: 0.5px;
-									margin-left: 8px;
-									vertical-align: middle;
-								}
+									/* Match the cleaner project-card heading treatment. */
+									#two .content h2.major {
+										font-family: 'Inclusive Sans', sans-serif;
+										font-size: calc(var(--title-size) * 1.5);
+										background: transparent;
+										color: var(--color-text);
+										padding: 0 0 14px;
+										border-radius: 0;
+										display: inline-block;
+										position: relative;
+									}
+									#two .content h2.major:after {
+										display: block;
+										width: 96px;
+										height: 4px;
+										background: var(--accent-purple);
+										border-radius: 2px;
+									}
+
+									#two .status-tag {
+										display: table;
+										font-size: 11px;
+										font-weight: 600;
+										background: transparent;
+										border: 1.5px solid rgba(var(--color-text-rgb),0.35);
+										color: rgba(var(--color-text-rgb),0.75);
+										padding: 3px 9px;
+										border-radius: 20px;
+										margin: 8px 0 18px;
+									}
+
+									
 								#two .content p,
 								#two .content li {
 									color: var(--color-text-muted);
@@ -1963,9 +1986,9 @@
 												Level Design in Unity 3D </h3>
 
 											<p>
-												<b> Built in Blender, brought to life in Unity.
+												 Built in Blender, brought to life in Unity.
 													<br /> (Art to Engine pipeline)
-												</b>
+												
 												<br /><br /> 
 												Modeled this low-poly chibi knight in Blender using Mirror, Solidify, and curves-to-mesh, 
 												then cleaned up non-manifold edges, stray vertices, and flipped normals before exporting my asset pack into Unity 3D to build the final level design.
@@ -2066,7 +2089,7 @@
 										<article>
 											<a href="https://github.com/Gino-Freud-Hobayan/The-Sparks-Foundation_Internship_Projects/blob/main/3.%20Exploratory%20Data%20Analysis%20-%20Retail%20(Sample%20Superstore_csv).ipynb" 
 											target="_blank" class="image" rel="noopener noreferrer"><img src="images/EDA Retail thumbnail.png" alt="Retail exploratory data analysis project thumbnail" loading="lazy" decoding="async"></a>
-											<h3 class="major">Exploratory Data Analysis - Retail</h3>
+											<h3 class="major">Exploratory Data Analysis</h3>
 											
 											
 											<p>
